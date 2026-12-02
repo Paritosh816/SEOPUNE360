@@ -11,7 +11,6 @@ const CONTACT_EMAIL = 'seopune360@gmail.com';
 const WHATSAPP_URL = 'https://api.whatsapp.com/send?phone=918483837969';
 import { homeQuestions, siteUrl, linkedInUrl as LINKEDIN_URL } from './home-readiness.js';
 function LinkedInIcon() { return <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="currentColor"><path d="M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9C2 21.3 2.7 22 3.55 22h16.9c.85 0 1.55-.7 1.55-1.55V3.55C22 2.7 21.3 2 20.45 2ZM8.08 18.75H5.1V9.2h2.98v9.55ZM6.59 7.89a1.73 1.73 0 1 1 0-3.46 1.73 1.73 0 0 1 0 3.46Zm12.16 10.86h-2.98V14.1c0-1.11-.02-2.55-1.56-2.55-1.56 0-1.8 1.22-1.8 2.47v4.73H9.43V9.2h2.86v1.3h.04a3.14 3.14 0 0 1 2.83-1.55c3.03 0 3.59 2 3.59 4.59v5.21Z" /></svg>; }
-const SHOWREEL_PATH = '/media/seopune360-showreel-short.mp4';
 
 const websiteProjects = [
   {
@@ -289,7 +288,7 @@ const navigationGroups = [
     copy: 'See the businesses in SEOPune360’s published portfolio and the work described in their case studies.',
     columns: [
       { title: 'Explore our work', items: [
-        ['Client Showreel', 'Explore selected projects in motion.', '/#showreel-story'],
+        ['Client Work', 'Explore selected client projects.', '/#clients'],
         ['Case Studies', 'Read project summaries and reported outcomes.', '/case-studies/'],
         ['Client Portfolio', 'Browse businesses represented in the portfolio.', '/portfolio/'],
         ['Products & Platforms', 'Explore product and platform journeys across client work.', '/products/'],
@@ -385,62 +384,95 @@ function Header({ onStart }) {
   );
 }
 
-function ShowreelModal({ onClose }) {
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    function onKeyDown(event) { if (event.key === 'Escape') onClose(); }
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [onClose]);
-  return (
-    <div className="modal-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-      <div className="showreel-backdrop-glow" aria-hidden="true" />
-      <section className="showreel-dialog" role="dialog" aria-modal="true" aria-labelledby="showreel-title">
-        <div className="dialog-heading"><div><p className="eyebrow">SEOPune360 showreel</p><h2 id="showreel-title">Client work, in motion.</h2></div><button className="icon-button" aria-label="Close video" onClick={onClose}>×</button></div>
-        {!failed ? <video className="showreel-video" poster={projectDetails.fpt.logo} controls autoPlay muted playsInline onError={() => setFailed(true)}><source src={SHOWREEL_PATH} type="video/mp4" />Your browser does not support this video.</video> :
-          <div className="video-missing"><span className="missing-play">▶</span><h3>The showreel could not load</h3><p>Try refreshing the page or opening the video directly.</p><a className="button button-outline" href={SHOWREEL_PATH}>Open the showreel <ArrowIcon /></a></div>}
-        <div className="showreel-modal-footer"><a href="/case-studies/" onClick={onClose}>Explore client stories <ArrowIcon /></a></div>
-      </section>
-    </div>
-  );
-}
-
-function ScrollShowreel({ onCinema }) {
-  const videoRef = useRef(null);
-  const [failed, setFailed] = useState(false);
-  return <section className="hero-showreel" id="showreel-story" aria-label="Client showreel">
-    <div className="reel-heading"><span>SEOPUNE360 / SELECTED WORK</span><span>Play the film ↓</span></div>
-    <div className="reel-frame">
-      <video ref={videoRef} controls playsInline preload="none" poster={projectDetails.fpt.logo} src={SHOWREEL_PATH} onError={() => setFailed(true)} />
-      {failed && <a className="button" href={SHOWREEL_PATH}>Open the showreel <ArrowIcon /></a>}
-    </div>
-    <div className="reel-footer"><span>Brands. Websites. Customer journeys.</span><button className="text-link" onClick={() => { videoRef.current?.pause(); onCinema(); }}>Cinema view <ArrowIcon /></button></div>
-  </section>;
-}
-
-function Hero({ onPlayShowreel, onStart }) {
-  return <section className="hero" id="top">
-    <div className="container hero-grid">
-      <div className="hero-copy">
-        <p className="eyebrow">SEO · Websites · Lead generation</p>
-        <h1>From first search<br />to <span>real enquiries.</span></h1>
-        <p className="hero-lead">SEOPUNE360 is a digital marketing agency in Pune, Maharashtra. We help businesses across India with SEO, AI search, website development, and lead generation.</p>
-        <div className="hero-scanner">
-          <label htmlFor="hero-scan-url">Laser Viewfinder · Free website scan</label>
-          <form className="hero-scan-form" action="/audit/" method="get">
-            <input id="hero-scan-url" name="domain" type="text" inputMode="url" autoComplete="url" aria-label="Website address to scan" placeholder="Enter your website URL" required pattern="(https?://)?[a-zA-Z0-9][a-zA-Z0-9.-]*\.[a-zA-Z]{2,}.*" title="Enter a website address such as example.com" />
-            <button className="button" type="submit">Scan my website <ArrowIcon /></button>
-          </form>
-          <small>Up to 25 pages · PageSpeed · Keyword rankings & competitors</small>
+function HeroOrbit() {
+  const frames = [
+    ['Ananya Rishtey', '/images/client-projects/ananya-rishtey-homepage.jpg'],
+    ['IntelliDant', '/images/client-projects/intellidant-home.jpg'],
+    ['Hotel Shivtara', '/images/client-projects/hotel-shivtara-home.jpg'],
+    ['Shaw Toyota', '/images/client-projects/shaw-toyota-landing.jpg'],
+    ['Lusso Marco', '/images/client-projects/lusso-marco-homepage.jpg'],
+    ['Krishna Clinic', '/images/client-projects/krishna-clinic-home.jpg'],
+    ['A.D.I DEV', '/images/client-projects/adi-dev-home.jpg'],
+    ['Shaw Tata', '/images/client-projects/shaw-tata-landing.jpg'],
+    ['Garve Hyundai', '/images/client-projects/garve-hyundai-showcase.jpg'],
+    ['Garnet Skoda', '/images/client-projects/garnet-skoda-feature.jpg'],
+  ];
+  return <div className="hero-orbit" aria-label="Selected SEOPune360 client websites">
+    <div className="hero-orbit-track">
+      {frames.map(([name, src], index) => (
+        <div className="hero-orbit-card" style={{ '--card-slot': index * 18 - 90 }} key={name}>
+          <img src={src} alt={`${name} website by SEOPune360`} decoding="async" />
         </div>
-        <div className="hero-actions"><RequirementButton className="button" onStart={onStart}>Discuss your project <ArrowIcon /></RequirementButton><a className="text-link" href="#clients">Explore client work ↓</a></div>
-        <div className="hero-service-links">
-          <RequirementButton className="hero-service-option" onStart={onStart} serviceId="seo">Search visibility</RequirementButton>
-          <RequirementButton className="hero-service-option" onStart={onStart} serviceId="development">Website experience</RequirementButton>
-          <RequirementButton className="hero-service-option" onStart={onStart} serviceId="leads">Qualified enquiries</RequirementButton>
+      ))}
+    </div>
+    <div className="hero-glass" aria-hidden="true">
+      <div className="hero-glass-halo" />
+      <svg viewBox="0 0 500 500" className="hero-glass-sculpture">
+        <defs>
+          <linearGradient id="glass-body" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#ffffff" stopOpacity=".95" /><stop offset=".19" stopColor="#8fffee" stopOpacity=".5" /><stop offset=".39" stopColor="#04675f" stopOpacity=".8" /><stop offset=".5" stopColor="#d8fff8" stopOpacity=".95" /><stop offset=".65" stopColor="#34e0cf" stopOpacity=".25" /><stop offset=".83" stopColor="#0a8279" stopOpacity=".85" /><stop offset="1" stopColor="#effffb" />
+          </linearGradient>
+          <linearGradient id="glass-edge" x1="1" y1="0" x2="0" y2="1"><stop stopColor="white" /><stop offset=".35" stopColor="#34e0cf" /><stop offset=".6" stopColor="#064f4c" /><stop offset="1" stopColor="white" /></linearGradient>
+          <filter id="glass-shadow" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="16" stdDeviation="12" floodColor="#08796c" floodOpacity=".23" /></filter>
+        </defs>
+        <g filter="url(#glass-shadow)">
+          <g transform="translate(250 250) rotate(-35)"><ellipse rx="169" ry="103" fill="none" stroke="url(#glass-body)" strokeWidth="49" /><ellipse rx="190" ry="125" fill="none" stroke="url(#glass-edge)" strokeWidth="2" opacity=".9" /><ellipse rx="145" ry="79" fill="none" stroke="#eafff9" strokeWidth="2" opacity=".8" /></g>
+          <g transform="translate(250 250) rotate(68)"><ellipse rx="155" ry="92" fill="none" stroke="url(#glass-body)" strokeWidth="46" /><ellipse rx="176" ry="113" fill="none" stroke="url(#glass-edge)" strokeWidth="2" /><ellipse rx="134" ry="71" fill="none" stroke="#d7fff5" strokeWidth="2" opacity=".8" /></g>
+          <path d="M112 303 C155 369 274 398 367 307" fill="none" stroke="url(#glass-body)" strokeWidth="48" strokeLinecap="round" />
+          <path d="M108 294 C150 364 276 389 372 297" fill="none" stroke="#f0fffa" strokeWidth="3" strokeLinecap="round" opacity=".8" />
+        </g>
+      </svg>
+      <span className="hero-glass-wordmark">360<span>CONNECTED GROWTH</span></span>
+    </div>
+  </div>;
+}
+
+function Hero() {
+  const introRef = useRef(null);
+  useEffect(() => {
+    const intro = introRef.current;
+    if (!intro) return;
+    const pin = intro.firstElementChild;
+    const transition = pin.querySelector('.hero-transition');
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const distance = Math.max(1, intro.offsetHeight - pin.offsetHeight);
+      const start = Number.parseFloat(getComputedStyle(pin).top) || 0;
+      const progress = Math.max(0, Math.min(1, (start - intro.getBoundingClientRect().top) / distance));
+      intro.style.setProperty('--hero-progress', progress.toFixed(3));
+      transition.toggleAttribute('data-active', progress >= .46);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); cancelAnimationFrame(frame); };
+  }, []);
+  return <section className="hero home-hero" id="top">
+    <div className="hero-intro" ref={introRef}>
+      <div className="hero-pin">
+        <div className="hero-stage">
+          <div className="hero-artwork"><HeroOrbit /></div>
+          <div className="container hero-bottom">
+            <div className="hero-copy">
+              <h1>From first search<br />to <span>real enquiries.</span></h1>
+            </div>
+            <div className="hero-aside">
+              <p className="hero-lead">SEOPUNE360 is a digital marketing agency in Pune, Maharashtra. We help businesses across India with SEO, AI search, website development, and lead generation.</p>
+              <div className="hero-actions"><a className="button" href="#audit">Scan my website</a><a className="button button-outline" href="#clients">Explore client work</a></div>
+            </div>
+          </div>
+        </div>
+        <div className="hero-transition">
+          <div className="hero-transition-image" aria-hidden="true" />
+          <div className="container hero-transition-copy">
+            <h2>Find the gap.<br /><span>Make the move.</span></h2>
+            <p>Search visibility, website experience, and lead generation come together in one connected growth plan.</p>
+            <a className="text-link" href="#audit">Run your free website audit</a>
+          </div>
         </div>
       </div>
-      <ScrollShowreel onCinema={onPlayShowreel} />
     </div>
   </section>;
 }
@@ -627,7 +659,16 @@ function AuditSection() {
     <section className="audit-section section" id="audit">
       <div className="audit-light" aria-hidden="true" />
       <div className="container audit-layout">
-        <div className="audit-copy"><p className="eyebrow">Free website audit</p><h2>Find the next opportunity to <span>grow online.</span></h2><p>Enter a website address to open the Laser Viewfinder and get a live crawl with PageSpeed checks.</p><form className="audit-form audit-form-bottom" action="/audit/" method="get"><label className="sr-only" htmlFor="audit-site-url">Website address for audit</label><input id="audit-site-url" name="domain" type="text" inputMode="url" autoComplete="url" placeholder="www.yourwebsite.com" required pattern="(https?://)?[a-zA-Z0-9][a-zA-Z0-9.-]*\.[a-zA-Z]{2,}.*" title="Enter a website address such as example.com" /><button className="button audit-submit" type="submit">Scan my website <ArrowIcon /></button></form><small className="audit-disclaimer">The live audit checks up to 25 pages and PageSpeed on mobile and desktop.</small></div>
+        <div className="audit-copy">
+          <p className="eyebrow">Free website audit</p>
+          <h2>Scan your website for <span>SEO issues.</span></h2>
+          <p>Enter a website URL to run a live SEO audit and see PageSpeed checks on SEOPune360.</p>
+          <form className="audit-form audit-form-bottom" action={new URL('/audit/', siteUrl).href} method="get">
+            <label className="sr-only" htmlFor="audit-site-url">Website URL</label>
+            <input id="audit-site-url" name="domain" type="text" inputMode="url" autoComplete="url" placeholder="www.yourwebsite.com" required pattern="(https?://)?[a-zA-Z0-9][a-zA-Z0-9.\-]*\.[a-zA-Z]{2,}.*" title="Enter a website address such as example.com" />
+            <button className="button audit-submit" type="submit">Scan my website <ArrowIcon /></button>
+          </form>
+        </div>
         <div className="audit-report"><div className="report-header"><div><span className="report-kicker">SEOPUNE360 / REVIEW FRAMEWORK</span><h3>Website opportunity review</h3></div><span className="report-icon">✦</span></div><div className="report-progress"><div><span>Review areas</span><b>5 focus areas</b></div><i><span /></i></div><div className="report-list">{auditItems.map(([title, body], index) => <article className="report-row" key={title}><span className="report-index">0{index + 1}</span><div><b>{title}</b><small>{body}</small></div><span className="report-arrow"><ArrowIcon /></span></article>)}</div><div className="report-footer"><span><i /> HUMAN-LED WEBSITE REVIEW</span><span>SEO · UX · GROWTH</span></div></div>
       </div>
     </section>
@@ -641,7 +682,7 @@ function Footer({ onCookieSettings, onLegal, onStart, showProjectBanner = true }
       {showProjectBanner && <div className="footer-cta"><div className="container footer-cta-inner"><div><p className="eyebrow">Your next growth chapter starts here</p><h2>Let’s make your online presence work harder.</h2></div><RequirementButton className="button footer-button" onStart={onStart}>Start a project <ArrowIcon /></RequirementButton></div></div>}
       <div className="container footer-main"><div className="footer-brand-col"><Brand footer /><p>SEO, websites, and growth support for businesses ready to move forward.</p><a className="footer-email" href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL} <ArrowIcon /></a><div className="footer-social"><a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="SEOPUNE360 on LinkedIn"><LinkedInIcon /></a></div></div>
         <div className="footer-column"><h3>Services</h3>{services.map((service) => <a href={servicePaths[service.id]} key={service.id}>{service.title}</a>)}</div>
-        <div className="footer-column"><h3>Explore</h3><a href="/#showreel-story">Client Showreel</a><a href="/case-studies/">Case Studies</a><a href="/growth-plan/">Build my growth plan</a><a href="/portfolio/">Client Portfolio</a><a href="/products/">Products &amp; Platforms</a><a href="/industries/">Industries</a><a href="/process/">How We Work</a><a href="/about/">About Us</a><a href="/sitemap/">Sitemap</a></div>
+        <div className="footer-column"><h3>Explore</h3><a href="/#clients">Client Work</a><a href="/case-studies/">Case Studies</a><a href="/growth-plan/">Build my growth plan</a><a href="/portfolio/">Client Portfolio</a><a href="/products/">Products &amp; Platforms</a><a href="/industries/">Industries</a><a href="/process/">How We Work</a><a href="/about/">About Us</a><a href="/sitemap/">Sitemap</a></div>
         <div className="footer-column footer-contact"><h3>Get in touch</h3><p>Tell us what you’re working toward. We’ll help you find the next step.</p><a className="footer-email" href={'mailto:' + CONTACT_EMAIL}>{CONTACT_EMAIL} <ArrowIcon /></a><a href="tel:+918483837969">Call +91 84838 37969</a><a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp enquiry ↗</a><a className="footer-audit-link" href="/contact/">Request a website audit <ArrowIcon /></a></div>
       </div>
       <div className="container footer-bottom"><span>© {year} SEOPune360. All rights reserved.</span><div className="legal-links"><button onClick={() => onLegal('Terms & Conditions')}>Terms &amp; Conditions</button><button onClick={() => onLegal('Privacy Policy')}>Privacy Policy</button><button onClick={onCookieSettings}>Cookie Settings</button></div><a className="back-to-top" href="#top">Back to top ↑</a></div>
@@ -1025,7 +1066,6 @@ function App({ pathname = '/' }) {
   const [activeIndustry, setActiveIndustry] = useState('All industries');
   const [activeService, setActiveService] = useState('seo');
   const [activeCase, setActiveCase] = useState(caseStudies[0].id);
-  const [showreelOpen, setShowreelOpen] = useState(false);
   const [cookieOpen, setCookieOpen] = useState(false);
   const [cookieNoticeOpen, setCookieNoticeOpen] = useState(false);
   useEffect(() => {
@@ -1055,10 +1095,9 @@ function App({ pathname = '/' }) {
 
   return <div className="page-shell">
     <Header onStart={startPageRequirements} />
-    <main>{path === '/' ? <><Hero onPlayShowreel={() => setShowreelOpen(true)} onStart={startRequirements} /><ClientSelector activeIndustry={activeIndustry} setActiveIndustry={setActiveIndustry} /><Services activeService={activeService} setActiveService={setActiveService} onStart={startRequirements} /><CaseStudies activeCase={activeCase} setActiveCase={setActiveCase} /><Process /><WhyUs /><HomeQuestions /><AuditSection /></> : <PageContent path={path} onStart={startRequirements} />}</main>
+    <main>{path === '/' ? <><Hero /><AuditSection /><ClientSelector activeIndustry={activeIndustry} setActiveIndustry={setActiveIndustry} /><Services activeService={activeService} setActiveService={setActiveService} onStart={startRequirements} /><CaseStudies activeCase={activeCase} setActiveCase={setActiveCase} /><Process /><WhyUs /><HomeQuestions /></> : <PageContent path={path} onStart={startRequirements} />}</main>
     <Footer onCookieSettings={() => setCookieOpen(true)} onLegal={setLegalTitle} onStart={startPageRequirements} showProjectBanner={showProjectBanner} />
     {cookieNoticeOpen && <CookieNotice onAccept={() => { applyCookiePreferences({ analytics: true, marketing: true, functional: true }); setCookieNoticeOpen(false); }} onReject={() => { applyCookiePreferences({ analytics: false, marketing: false, functional: false }); setCookieNoticeOpen(false); }} onSettings={() => setCookieOpen(true)} />}
-    {showreelOpen && <ShowreelModal onClose={() => setShowreelOpen(false)} />}
     {cookieOpen && <CookieDialog onClose={() => setCookieOpen(false)} onSaved={() => setCookieNoticeOpen(false)} />}
     {legalTitle && <LegalDialog title={legalTitle} onClose={() => setLegalTitle('')} />}
     {requirementRequest && <Suspense fallback={<p className="container" role="status">Loading the project form…</p>}><ServiceRequirementFlow request={requirementRequest} onClose={closeRequirements} services={services} clients={clients} servicePaths={servicePaths} contactEmail={CONTACT_EMAIL} /></Suspense>}
