@@ -455,13 +455,7 @@ function Hero() {
         <div className="hero-stage">
           <div className="hero-artwork"><HeroOrbit /></div>
           <div className="container hero-bottom">
-            <div className="hero-copy">
-              <h1>From first search<br />to <span>real enquiries.</span></h1>
-            </div>
-            <div className="hero-aside">
-              <p className="hero-lead">SEOPUNE360 is a digital marketing agency in Pune, Maharashtra. We help businesses across India with SEO, AI search, website development, and lead generation.</p>
-              <div className="hero-actions"><a className="button" href="#audit">Scan my website</a><a className="button button-outline" href="#clients">Explore client work</a></div>
-            </div>
+            <h1>From first search<br />to <span>real enquiries.</span></h1>
           </div>
         </div>
         <div className="hero-transition">

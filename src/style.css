@@ -1437,18 +1437,11 @@ a.content-card:hover { transform:translateY(-4px); border-color:rgba(51,225,208,
 }
 
 .hero-bottom {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  align-items: end;
-  gap: clamp(24px, 5vw, 72px);
   padding-top: 14px;
   opacity: calc(1 - var(--copy-exit));
   transform: translateY(calc(var(--copy-exit) * 24px));
 }
 
-.hero-bottom:focus-within { opacity: 1; transform: none; }
-.home-hero .hero-copy { padding: 0; }
 .home-hero h1, .hero-transition h2 {
   margin: 0;
   font-family: Impact, 'Arial Narrow', sans-serif;
@@ -1460,10 +1453,6 @@ a.content-card:hover { transform:translateY(-4px); border-color:rgba(51,225,208,
 
 .home-hero h1 { font-size: clamp(2.4rem, 5.6vw, 6.9rem); }
 .home-hero h1 span { color: #087c70; }
-.hero-bottom .hero-lead { margin: 0 0 16px; color: #253d43; font-size: clamp(.95rem, 1.35vw, 1.12rem); }
-.home-hero .hero-bottom .hero-actions { flex-direction: row; gap: 8px; margin: 0; }
-.hero-bottom .hero-actions .button { min-height: 44px; padding: 10px 15px; background: #34e0cf; color: #052b2b; }
-.hero-bottom .hero-actions .button-outline { border: 1px solid #42645e; background: #ffffffbd; }
 
 .hero-transition {
   position: absolute;
@@ -1517,7 +1506,6 @@ a.content-card:hover { transform:translateY(-4px); border-color:rgba(51,225,208,
   .home-hero { --hero-stage-height: max(570px, calc(100svh - var(--hero-header-height))); }
   .hero-intro { min-height: calc(var(--hero-stage-height) + 70svh); }
   .hero-stage { grid-template-rows: minmax(235px, 1fr) auto; }
-  .hero-bottom { grid-template-columns: 1fr; gap: 14px; }
   .home-hero h1 { font-size: clamp(2rem, 8.9vw, 3.65rem); }
   .hero-glass { width: min(43vw, 56cqh); }
   .hero-glass-wordmark > span { font-size: .37rem; }
