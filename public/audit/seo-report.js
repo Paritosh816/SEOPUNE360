@@ -1,6 +1,6 @@
 (() => {
   const esc = value => String(value ?? "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[char]));
-  const num = value => Number.isFinite(value) ? value.toLocaleString("en-IN") : "Unavailable";
+  const num = value => Number.isFinite(value) ? value.toLocaleString("en-US") : "Unavailable";
   const utilityPath = /\/(?:cart|account|login|signup|sign-up|checkout|privacy|terms)(?:\/|$)/i;
   const link = (url, label) => {
     try {
@@ -105,7 +105,7 @@
         document.getElementById("keyword-error").textContent = "Enter one to five phrases, each no longer than 100 characters.";
         return;
       }
-      rescan(analysis.homepageUrl, keywords);
+      rescan(analysis.homepageUrl, keywords, analysis.country);
     });
   };
 })();
