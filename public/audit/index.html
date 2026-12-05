@@ -225,6 +225,10 @@
       padding: 12px 16px;
     }
 
+    .search-country-control { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; color: var(--seo360-text-white); font-size: .92rem; }
+    .search-country-control select { min-width: 155px; padding: 9px; border: 1px solid var(--seo360-border-dark); border-radius: 8px; background: #10252b; color: var(--seo360-text-white); }
+    .search-country-note { max-width: 540px; margin: 0 0 12px; font-size: .85rem; color: var(--seo360-text-muted); }
+
     .seo360-btn-primary {
       background: var(--seo360-primary);
       color: #072027;
@@ -879,6 +883,9 @@
           <input type="text" id="domain-input" class="seo360-input" placeholder="Enter your website URL (e.g. example.com)" required />
           <button type="submit" class="seo360-btn-primary">Scan my website</button>
         </form>
+        <label class="search-country-control" for="search-region">Target region <select id="search-region" aria-describedby="search-country-note"><option value="us">USA</option><option value="in">India</option><option value="eu">Europe</option><option value="af">Africa</option></select></label>
+        <label class="search-country-control" for="search-country">Search country <select id="search-country" aria-describedby="search-country-note"></select></label>
+        <p class="search-country-note" id="search-country-note">Europe and Africa use a specific country for meaningful rankings. Technical checks apply worldwide; keyword rankings, competitors and Google index results use the selected country and English-language searches.</p>
         <div class="seo360-subnote" id="audit-mode-note">
           <strong>Live audit</strong> • Crawl up to 75 HTML pages, check PageSpeed, and explore keyword rankings and niche competitors.
         </div>
@@ -1362,8 +1369,29 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    async function startScan(rawDomain, keywords) {
+    const regionCountries = {
+      us: ['US'],
+      in: ['IN'],
+      eu: 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LT LU MT NL NO PL PT RO SK SI ES SE CH GB UA'.split(' '),
+      af: 'DZ AO BJ BW BF BI CM CV CF TD KM CD CG CI DJ EG GQ ER ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD SZ TZ TG TN UG ZM ZW'.split(' ')
+    };
+    const countryNames = new Intl.DisplayNames(['en'], { type: 'region' });
+    function updateMarketSelection(preferred) {
+      const region = document.getElementById('search-region').value;
+      const countrySelect = document.getElementById('search-country');
+      countrySelect.replaceChildren(...regionCountries[region].map(code => new Option(countryNames.of(code), code)));
+      countrySelect.value = preferred && regionCountries[region].includes(preferred.toUpperCase()) ? preferred.toUpperCase() : ({ eu: 'GB', af: 'ZA' }[region] || region.toUpperCase());
+    }
+    document.getElementById('search-region').addEventListener('change', () => updateMarketSelection());
+    updateMarketSelection();
+
+    async function startScan(rawDomain, keywords, searchCountry = document.getElementById("search-country").value) {
       const raw = rawDomain.trim();
+      const country = String(searchCountry || "").trim().toLowerCase();
+      if (!/^[a-z]{2}$/.test(country)) {
+        showScanError("Enter a two-letter search country code, such as US or GB.");
+        return;
+      }
       let targetUrl;
       try {
         targetUrl = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
@@ -1426,7 +1454,7 @@
         const response = await fetch(AUDIT_API_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ website: targetUrl.href, ...(keywords ? { keywords } : {}) }),
+          body: JSON.stringify({ website: targetUrl.href, country, ...(keywords ? { keywords } : {}) }),
           signal: AbortSignal.timeout(65000),
         });
         const result = await response.json().catch(() => null);
