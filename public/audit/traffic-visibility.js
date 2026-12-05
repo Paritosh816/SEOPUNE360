@@ -8,7 +8,7 @@
   };
   const table = (headers, rows) => `<div class="seo-table-scroll" tabindex="0" role="region" aria-label="Top five pages by estimated traffic"><table class="seo-table"><thead><tr>${headers.map(header => `<th scope="col">${esc(header)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>`;
   const badge = status => `<span class="seo-badge${status === "Top Traffic Page" ? " positive" : ""}">${esc(status)}</span>`;
-  const integer = value => Number(value || 0).toLocaleString("en-IN");
+  const integer = value => Number(value || 0).toLocaleString("en-US");
 
   window.renderTrafficVisibility = result => {
     const data = result.trafficVisibility;
