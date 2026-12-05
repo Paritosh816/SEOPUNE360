@@ -1243,7 +1243,7 @@
       const analyzed = Number(scan?.pagesAnalyzed || 0);
       const attempted = Number(scan?.pagesAttempted || pages.length);
       const note = scan?.truncated ? " Additional pages may be available beyond this sample." : "";
-      document.getElementById("scan-summary").textContent = `Analyzed ${analyzed} HTML page(s) and checked ${attempted} page request(s).${note}`;
+      document.getElementById("scan-summary").textContent = `Analyzed ${analyzed} HTML page(s). Checked ${attempted} of up to ${Number(scan.pageLimit) || 75} URLs per scan. Discovered ${Number(scan.pagesDiscovered) || attempted} URL(s).${note}`;
       document.getElementById("crawl-pages").innerHTML = pages.map((page) => {
         const status = page.robotsBlocked ? "Robots" : page.status || "Error";
         const label = page.error ? `${status} — ${page.error}` : `${status} — ${page.status >= 200 && page.status < 400 ? "OK" : "Review"}`;
