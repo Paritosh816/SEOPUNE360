@@ -932,6 +932,7 @@
             Live audit for <br />
             <span class="domain-accent" id="report-domain">Your website</span>
           </h2>
+          <p id="report-market-row" hidden><strong id="report-market"></strong> · <a id="change-report-market" href="/audit/">Change market</a></p>
           <p class="report-hero-sub" id="report-verdict">The live crawl and PageSpeed Insights checks are ready.</p>
           <a href="#full-report-body" class="btn-light">Access full report</a>
         </div>
@@ -1172,6 +1173,7 @@
       document.getElementById("stage-error").classList.add("hidden");
       document.getElementById("stage-report").classList.remove("hidden");
       const auditUrl = new URL("/audit/", location.origin);
+      if (window.activeSearchCountry) auditUrl.searchParams.set("country", window.activeSearchCountry);
       auditUrl.searchParams.set("domain", window.activeAuditResult?.scan.website || document.getElementById("domain-input").value.trim());
       const encoded = encodeURIComponent(auditUrl.href);
       document.getElementById("share-audit-linkedin").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encoded;
@@ -1312,7 +1314,13 @@
       document.getElementById('roadmap-unlock')?.addEventListener('click', () => openLeadGate('roadmap'));
     }
 
-    function renderLiveReport(result) {
+    function renderLiveReport(result, requestedCountry) {
+      const country = (result.keywordAnalysis?.country || requestedCountry).toUpperCase();
+      const region = regionCountries.eu.includes(country) ? 'Europe / ' : regionCountries.af.includes(country) ? 'Africa / ' : '';
+      document.getElementById('report-market').textContent = 'Search market: ' + region + countryNames.of(country) + ' · English';
+      document.getElementById('report-market-row').hidden = false;
+      document.getElementById('change-report-market').href = '/audit/?setup=' + encodeURIComponent(result.scan.website) + '&country=' + country;
+      window.activeSearchCountry = country;
       CATEGORIES = result.categories;
       window.activeAuditResult = result;
       const domain = new URL(result.scan.website).hostname.replace(/^www\./, "");
@@ -1469,7 +1477,7 @@
         document.getElementById("scan-subtitle").textContent = "Live audit complete";
         document.getElementById("vf-status").textContent = "Your live crawl and checks are ready.";
         vfImg.classList.add("visible");
-        renderLiveReport(result);
+        renderLiveReport(result, country);
       } catch (error) {
         clearInterval(progressTimer);
         const message = error.name === "TimeoutError" ? "The browser timed out waiting for the audit service. Please retry."
@@ -1557,6 +1565,13 @@
 
     // Auto-start scan if ?domain= query param is passed from seopune360.com homepage
     const urlParams = new URLSearchParams(window.location.search);
+    const linkedCountry = (urlParams.get('country') || '').toUpperCase();
+    const linkedRegion = Object.keys(regionCountries).find(key => regionCountries[key].includes(linkedCountry));
+    if (linkedRegion) {
+      document.getElementById('search-region').value = linkedRegion;
+      updateMarketSelection(linkedCountry);
+    }
+    if (urlParams.has('setup')) document.getElementById('domain-input').value = urlParams.get('setup');
     if (urlParams.get("domain")) {
       document.getElementById("domain-input").value = urlParams.get("domain");
       startScan(urlParams.get("domain"));
