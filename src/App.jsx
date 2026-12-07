@@ -392,6 +392,7 @@ function HeroOrbit() {
     ['IntelliDant', '/images/client-projects/intellidant-home.jpg'],
     ['Hotel Shivtara', '/images/client-projects/hotel-shivtara-home.jpg'],
     ['Shaw Toyota', '/images/client-projects/shaw-toyota-landing.jpg'],
+    ...seoClientProjects.map(({ name, gallery }) => [name, gallery[0].src, `${name} website, SEO client of SEOPune360`]),
     ['Lusso Marco', '/images/client-projects/lusso-marco-homepage.jpg'],
     ['Krishna Clinic', '/images/client-projects/krishna-clinic-home.jpg'],
     ['A.D.I DEV', '/images/client-projects/adi-dev-home.jpg'],
@@ -401,9 +402,9 @@ function HeroOrbit() {
   ];
   return <div className="hero-orbit" aria-label="Selected SEOPune360 client websites">
     <div className="hero-orbit-track">
-      {frames.map(([name, src], index) => (
-        <div className="hero-orbit-card" style={{ '--card-slot': index * 18 - 90 }} key={name}>
-          <img src={src} alt={`${name} website by SEOPune360`} decoding="async" />
+      {frames.map(([name, src, alt], index) => (
+        <div className="hero-orbit-card" style={{ '--card-slot': ((index + 0.5) * 180) / frames.length - 90 }} key={name}>
+          <img src={src} alt={alt || `${name} website by SEOPune360`} decoding="async" />
         </div>
       ))}
     </div>
