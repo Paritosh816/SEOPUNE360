@@ -1,4 +1,5 @@
 import { automotiveProjects } from './automotiveProjects.js';
+import { seoClientProjects } from './seoClientProjects.js';
 import { lazy, Suspense, useCallback, useEffect, useState, useRef } from 'react';
 import { projectDetails } from './projectDetails';
 import ServiceDeliverables, { serviceIntro } from './ServiceDeliverables';
@@ -35,6 +36,7 @@ const websiteProjects = [
 
 // Approved client services and industries. All portfolio views share this mapping.
 const clientProjects = [
+  ...seoClientProjects,
   ...websiteProjects.map((project) => ({ ...project, industries: [project.industry], serviceTypes: ['Website Development'], serviceIds: ['development'] })),
   { id: 'kj-group', name: 'KJ Group', industries: ['Real Estate'], serviceTypes: ['Branding'], serviceIds: ['branding'], tone: 'case-realestate', description: 'Branding for KJ Group, with a visual identity presented across logo variations and branded applications.', scope: ['Branding', 'Visual identity', 'Brand applications'] },
   { id: 'lusso-marco', name: 'Lusso Marco', industries: ['D2C / Lifestyle'], serviceTypes: ['Growth Marketing', 'Digital Campaigns'], serviceIds: ['growth', 'leads'], tone: 'case-fragrance', description: 'Growth marketing and digital campaigns for Lusso Marco, connecting brand discovery with product consideration and online sales activity.', scope: ['Growth Marketing', 'Digital Campaigns', 'Google Ads', 'Meta Ads'] },

@@ -1,4 +1,5 @@
 import { automotiveProjects } from './src/automotiveProjects.js';
+import { seoClientProjects } from './src/seoClientProjects.js';
 import { showcaseDealerships, showcasePath } from './src/automotiveShowcase.js';
 import { homeSchema, siteUrl } from './src/home-readiness.js';
 import { createServer, defineConfig, minify } from 'vite';
@@ -18,6 +19,7 @@ const routes = [
   ['/services/website-development/', 'Website Development', 'Build a fast, accessible website ready to support business growth.'],
   ['/services/business-growth/', 'Business Growth', 'Connect search, content, and website improvements into a focused growth plan.'],
   ['/case-studies/', 'Client Case Studies', 'Read SEOPune360 client stories, marketing channel mixes, and reported outcomes where available.'],
+  ...seoClientProjects.map(({ id, name, description }) => [`/case-studies/${id}/`, `${name} SEO`, description]),
   ['/case-studies/ananya-rishtey/', 'Ananya Rishtey Website Development', 'Explore a matrimony website with visual storytelling, animated product previews, and vendor registration pages.'],
   ['/case-studies/intellidant/', 'IntelliDant Website Development', 'Explore a dental software website with product presentation, plan comparisons, and clinic registration pages.'],
   ['/case-studies/adi-dev/', 'A.D.I DEV Website Development', 'Explore an Australian B2B construction support website with service, enquiry, and careers journeys.'],
@@ -38,6 +40,7 @@ const routes = [
   ['/portfolio/', 'Client Portfolio', 'Browse businesses represented in the current SEOPune360 client portfolio.'],
   ['/products/', 'Products & Platforms', 'Explore client products and platform journeys represented in SEOPune360 published work.'],
   ['/industries/', 'Industries', 'Explore the industries represented in the current SEOPune360 client portfolio.'],
+  ['/industries/sports-fitness/', 'Sports & Fitness Digital Growth', 'Explore SEOPune360’s work with sports and fitness businesses.'],
   ...['matrimonial', 'healthcare', 'real-estate', 'hospitality', 'automobile', 'manufacturing-industry', 'infratech', 'd2c-lifestyle'].map((slug) => [`/industries/${slug}/`, `${slug.replaceAll('-', ' ')} digital growth`, `Explore SEOPune360 services and published client work for ${slug.replaceAll('-', ' ')} businesses.`]),
   ['/about/', 'About SEOPune360', 'Learn about SEOPune360’s connected approach to search, websites, and business growth.'],
   ['/process/', 'Our Process', 'See how a SEOPune360 project moves from discovery through launch and support.'],
