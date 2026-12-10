@@ -74,8 +74,8 @@ function ActionBanner({ report }: { report: Report }) {
   return (
     <aside className="quick-banner">
       <h3>Want us to submit &amp; verify your business across all 7 AI Engines + Maps?</h3>
-      <a href={'/ai-visibility/?site=' + encodeURIComponent(report.websiteUrl)}>
-        Open visibility dashboard
+      <a href={'mailto:seopune360@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message)}>
+        Email SEOPune360
       </a>
     </aside>
   );
