@@ -13,6 +13,7 @@
   <script src="/audit/seo-report.js" defer></script>
   <script src="/audit/aeo-dashboard.js" defer></script>
   <script src="/audit/traffic-visibility.js" defer></script>
+  <!-- AEO_QUICK_SCAN_ASSETS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -879,15 +880,21 @@
         <h1 class="seo360-h1">
           Find Out What’s Stopping Your Website From <span class="accent">Generating Leads.</span>
         </h1>
-        <form id="audit-form" class="seo360-input-group">
-          <input type="text" id="domain-input" class="seo360-input" placeholder="Enter your website URL (e.g. example.com)" required />
-          <button type="submit" class="seo360-btn-primary">Scan my website</button>
-        </form>
+        <div class="quick-terminal">
+          <div class="quick-terminal-title"><span aria-hidden="true"></span> Laser Viewfinder</div>
+          <form id="audit-form">
+            <label for="domain-input">Website URL</label>
+            <div class="quick-terminal-fields">
+              <input type="text" id="domain-input" inputmode="url" autocomplete="url" placeholder="https://yourdomain.com" maxlength="2048" required />
+              <button type="submit">[ SCAN MY WEBSITE ]</button>
+            </div>
+          </form>
+        </div>
         <label class="search-country-control" for="search-region">Target region <select id="search-region" aria-describedby="search-country-note"><option value="us">USA</option><option value="in">India</option><option value="eu">Europe</option><option value="af">Africa</option></select></label>
         <label class="search-country-control" for="search-country">Search country <select id="search-country" aria-describedby="search-country-note"></select></label>
         <p class="search-country-note" id="search-country-note">Europe and Africa use a specific country for meaningful rankings. Technical checks apply worldwide; keyword rankings, competitors and Google index results use the selected country and English-language searches.</p>
         <div class="seo360-subnote" id="audit-mode-note">
-          <strong>Live audit</strong> • Crawl up to 75 HTML pages, check PageSpeed, and explore keyword rankings and niche competitors.
+          <strong>Live audit</strong> • Check AI search readiness, crawl up to 75 pages, run PageSpeed, and explore keywords and competitors.
         </div>
         <div class="seo360-subnote">
           <h2>What will the website audit show?</h2>
@@ -902,9 +909,12 @@
   <!-- STAGE 2: LASER SCANNER -->
   <section id="stage-scanning" class="hidden">
     <h2 class="scan-heading" id="scan-heading">Laser Viewfinder <span class="scan-badge-icon">🔍</span> live audit</h2>
-    <div class="scan-subtitle" id="scan-subtitle">Getting started</div>
-    <div class="scan-progress-bar-wrap">
-      <div class="scan-progress-bar-fill" id="scan-progress"></div>
+    <div class="quick-terminal" role="status">
+      <div class="quick-terminal-title"><span aria-hidden="true"></span> Scan in progress</div>
+      <div class="quick-console" id="scan-subtitle">Getting started</div>
+      <div class="scan-progress-bar-wrap">
+        <div class="scan-progress-bar-fill" id="scan-progress"></div>
+      </div>
     </div>
     <div class="viewfinder-box">
       <div class="vf-corner tl"></div>
@@ -935,6 +945,7 @@
           <p id="report-market-row" hidden><strong id="report-market"></strong> · <a id="change-report-market" href="/audit/">Change market</a></p>
           <p class="report-hero-sub" id="report-verdict">The live crawl and PageSpeed Insights checks are ready.</p>
           <a href="#full-report-body" class="btn-light">Access full report</a>
+          <a href="/audit/" class="report-rescan">Scan another website</a>
         </div>
         <div class="mockup-container">
           <div class="browser-window">
@@ -956,7 +967,10 @@
     </section>
 
     <section class="report-body" id="full-report-body">
-      <div class="report-body-grid">
+      <p class="combined-audit-status" id="combined-aeo-status" role="status"></p>
+      <div id="aeo-quick-scan"></div>
+      <p class="combined-audit-status" id="combined-full-status" role="status"></p>
+      <div class="report-body-grid" id="combined-audit-details">
         <aside class="report-sidebar">
           <div class="sidebar-box">
             <div class="jump-toggle"><span>Jump to</span><span>⌄</span></div>
@@ -978,7 +992,6 @@
               <a class="share-icon-btn" id="share-audit-linkedin" aria-label="Share audit on LinkedIn" target="_blank" rel="noopener noreferrer">in</a>
               <a class="share-icon-btn" id="share-audit-x" aria-label="Share audit on X" target="_blank" rel="noopener noreferrer">𝕏</a>
               <a class="share-icon-btn" id="share-audit-facebook" aria-label="Share audit on Facebook" target="_blank" rel="noopener noreferrer">f</a>
-              <a class="share-icon-btn" id="share-audit-whatsapp" aria-label="Share audit on WhatsApp" target="_blank" rel="noopener noreferrer">💬</a>
             </div>
             <p id="share-audit-status" role="status"></p>
           </div>
@@ -987,7 +1000,7 @@
         <main>
           <section id="pagespeed-panel" class="pagespeed-panel hidden" aria-live="polite">
             <h2>PageSpeed Insights</h2>
-            <p>Google Lighthouse lab checks for the scanned homepage.</p>
+            <p id="psi-source">Google Lighthouse lab checks for the scanned homepage.</p>
             <div id="psi-unavailable" class="psi-unavailable hidden"></div>
             <div class="psi-device-grid" id="psi-device-grid"></div>
           </section>
@@ -1169,6 +1182,7 @@
     }
 
     function showReport() {
+      const firstReveal = document.getElementById("stage-report").classList.contains("hidden");
       document.getElementById("stage-scanning").classList.add("hidden");
       document.getElementById("stage-error").classList.add("hidden");
       document.getElementById("stage-report").classList.remove("hidden");
@@ -1179,7 +1193,6 @@
       document.getElementById("share-audit-linkedin").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encoded;
       document.getElementById("share-audit-x").href = "https://x.com/intent/tweet?url=" + encoded;
       document.getElementById("share-audit-facebook").href = "https://www.facebook.com/sharer/sharer.php?u=" + encoded;
-      document.getElementById("share-audit-whatsapp").href = "https://wa.me/?text=" + encoded;
       document.getElementById("copy-audit-link").onclick = async () => {
         const status = document.getElementById("share-audit-status");
         try {
@@ -1189,7 +1202,7 @@
           status.textContent = auditUrl.href;
         }
       };
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (firstReveal) window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function renderDeviceResult(result, label) {
@@ -1229,14 +1242,18 @@
       const panel = document.getElementById("pagespeed-panel");
       const grid = document.getElementById("psi-device-grid");
       const unavailable = document.getElementById("psi-unavailable");
+      document.getElementById("psi-source").textContent = pageSpeed?.source
+        ? pageSpeed.source + ' · Lighthouse lab measurements'
+        : 'Google Lighthouse lab checks for the scanned homepage.';
       panel.classList.remove("hidden");
       grid.innerHTML = "";
-      if (!pageSpeed || pageSpeed.status !== "complete") {
+      if (!pageSpeed?.mobile && !pageSpeed?.desktop) {
         unavailable.textContent = pageSpeed?.error || "PageSpeed Insights did not return results for this scan.";
         unavailable.classList.remove("hidden");
         return;
       }
-      unavailable.classList.add("hidden");
+      unavailable.textContent = pageSpeed.error || '';
+      unavailable.classList.toggle("hidden", !pageSpeed.error);
       grid.innerHTML = renderDeviceResult(pageSpeed.mobile, "Mobile") + renderDeviceResult(pageSpeed.desktop, "Desktop");
     }
 
@@ -1335,7 +1352,7 @@
       renderHeroBars(result.overallScore);
       renderPageSpeed(result.pageSpeed);
       window.renderSeoReport?.(result, startScan);
-      window.renderAeoDashboard?.(result);
+      window.renderAeoDashboard?.(result, Boolean(combinedScan?.aeo));
       window.renderTrafficVisibility?.(result);
       renderDiagnostics(result.crawlDiagnostics);
       renderCrawl(result.scan);
@@ -1345,7 +1362,7 @@
       if (pdfButton && !pdfButton.dataset.bound) { pdfButton.dataset.bound = '1'; pdfButton.addEventListener('click', () => openLeadGate('pdf')); }
       drawRadar();
       showReport();
-      const sections = [['equity-heading', 'Important pages'], ['keywords-heading', 'Keywords & competitors'], ['traffic-heading', 'Traffic & top pages'], ['crawl-diagnostics', 'Crawl diagnostics']];
+      const sections = [['quick-readiness', 'AEO & GEO results'], ['equity-heading', 'Important pages'], ['keywords-heading', 'Keywords & competitors'], ['traffic-heading', 'Traffic & top pages'], ['crawl-diagnostics', 'Crawl diagnostics']];
       const links = sections.filter(([id]) => {
         const target = document.getElementById(id);
         return target && !target.closest('.hidden');
@@ -1393,7 +1410,55 @@
     document.getElementById('search-region').addEventListener('change', () => updateMarketSelection());
     updateMarketSelection();
 
-    async function startScan(rawDomain, keywords, searchCountry = document.getElementById("search-country").value) {
+    let combinedScan;
+    let scanSequence = 0;
+    const pendingAeoStatus = document.getElementById('combined-aeo-status');
+    const pendingFullStatus = document.getElementById('combined-full-status');
+    const fullDetails = document.getElementById('combined-audit-details');
+    const reportStage = document.getElementById('stage-report');
+    const aeoMount = document.getElementById('aeo-quick-scan');
+
+    function finishCombinedScan(run) {
+      if (run !== combinedScan || run.deep === 'pending' || run.quick === 'pending') return;
+      if (run.deep === 'error' && run.quick === 'error') showScanError(run.error);
+    }
+
+    window.addEventListener('seo360:aeo-state', ({ detail }) => {
+      const run = combinedScan;
+      if (!run || detail.id !== run.id) return;
+      if (detail.status === 'error') {
+        run.quick = 'error';
+        pendingAeoStatus.textContent = 'The quick AEO & GEO checks could not finish. Available audit findings are shown below.';
+        finishCombinedScan(run);
+        return;
+      }
+      run.quick = 'ready';
+      run.aeo = detail.scan;
+      pendingAeoStatus.textContent = '';
+      if (window.activeAuditResult) {
+        window.renderAeoDashboard?.(window.activeAuditResult, true);
+        if (run.aeo.unlocked) unlockRoadmap(window.activeAuditResult);
+      }
+      if (reportStage.classList.contains('hidden')) showReport();
+      if (detail.status === 'unlocked' && run.afterUnlock === 'pdf') {
+        run.afterUnlock = null;
+        void downloadCombinedPdf(detail.lead);
+      }
+    });
+
+    function applyFullResult(run, result, country) {
+      run.deep = 'ready';
+      pendingFullStatus.textContent = '';
+      reportStage.classList.remove('combined-pending');
+      fullDetails.hidden = false;
+      document.getElementById("scan-progress").style.width = "100%";
+      document.getElementById("scan-subtitle").textContent = "Live audit complete";
+      document.getElementById("vf-status").textContent = "Your live crawl and checks are ready.";
+      renderLiveReport(result, country);
+      if (run.aeo?.unlocked) unlockRoadmap(result);
+    }
+
+    async function startScan(rawDomain, keywords, searchCountry = document.getElementById("search-country").value, resume = false) {
       const raw = rawDomain.trim();
       const country = String(searchCountry || "").trim().toLowerCase();
       if (!/^[a-z]{2}$/.test(country)) {
@@ -1416,6 +1481,18 @@
         return;
       }
       const domain = targetUrl.hostname.replace(/^www\./, "");
+      targetUrl.search = "";
+      targetUrl.hash = "";
+      const run = { id: ++scanSequence, deep: 'pending', quick: 'pending', aeo: null, afterUnlock: null };
+      combinedScan = run;
+      window.activeAuditResult = null;
+      window.activeSearchCountry = country.toUpperCase();
+      const reportUrl = new URL('/audit/', location.origin);
+      reportUrl.searchParams.set('domain', targetUrl.href);
+      reportUrl.searchParams.set('country', country.toUpperCase());
+      if (keywords?.length) reportUrl.searchParams.set('keywords', keywords.join(','));
+      history.replaceState(null, '', reportUrl);
+      const cachedAuditKey = 'seo360.latest-full-audit';
       document.getElementById("header-domain").textContent = domain;
       document.getElementById("browser-url").textContent = domain;
       document.getElementById("stage-home").classList.add("hidden");
@@ -1424,8 +1501,17 @@
       document.getElementById("stage-scanning").classList.remove("hidden");
       document.getElementById("scan-progress").style.width = "10%";
       document.getElementById("scan-heading").textContent = "Laser Viewfinder — live audit";
-      targetUrl.search = "";
-      targetUrl.hash = "";
+      document.getElementById("scan-subtitle").textContent = 'Reading robots.txt, llms.txt and the public homepage…';
+      document.getElementById("report-title").innerHTML = `Website audit for <br /><span class="domain-accent" id="report-domain">${escapeHtml(domain)}</span>`;
+      document.getElementById("report-market-row").hidden = true;
+      document.getElementById("report-verdict").textContent = 'Check AI search readiness, technical SEO and page performance.';
+      reportStage.classList.add('combined-pending');
+      fullDetails.hidden = true;
+      pendingAeoStatus.textContent = 'Checking AEO & GEO readiness…';
+      pendingFullStatus.textContent = 'Running the full SEO and PageSpeed audit. Results will appear here when ready.';
+      aeoMount.dataset.scanId = String(run.id);
+      aeoMount.dataset.websiteUrl = targetUrl.href;
+      window.dispatchEvent(new CustomEvent('seo360:scan-start', {detail:{id:run.id, websiteUrl:targetUrl.href}}));
       const screenshotTarget = targetUrl.href;
       const shot = `https://api.microlink.io/?url=${encodeURIComponent(screenshotTarget)}&screenshot=true&meta=false&embed=screenshot.url`;
       const vfImg = document.getElementById("vf-img");
@@ -1433,22 +1519,39 @@
       vfImg.src = shot;
       document.getElementById("report-screenshot").src = shot;
 
+      if (resume && AUDIT_API_URL) {
+        let cached;
+        try { cached = JSON.parse(sessionStorage.getItem(cachedAuditKey) || 'null'); } catch {}
+        if (cached?.path === reportUrl.search && Date.now() - cached.savedAt < 10 * 60_000 && cached.result?.scan) {
+          applyFullResult(run, cached.result, country);
+          return;
+        }
+      }
+
       if (!AUDIT_API_URL) {
         document.getElementById("scan-subtitle").textContent = "The live scanner is not connected in this build";
         document.getElementById("vf-status").textContent = "Showing the clearly labeled preview report...";
         document.getElementById("scan-progress").style.width = "100%";
         vfImg.classList.add("visible");
-        setTimeout(() => renderSampleReport(domain), 900);
+        setTimeout(() => {
+          if (run !== combinedScan) return;
+          run.deep = 'sample';
+          pendingFullStatus.textContent = '';
+          reportStage.classList.remove('combined-pending');
+          fullDetails.hidden = false;
+          renderSampleReport(domain);
+        }, 900);
         return;
       }
 
       const startedAt = Date.now();
       const progressTimer = setInterval(() => {
+        if (run !== combinedScan) { clearInterval(progressTimer); return; }
         const seconds = Math.floor((Date.now() - startedAt) / 1000);
         const progress = Math.min(90, 12 + seconds * 2);
         document.getElementById("scan-progress").style.width = `${progress}%`;
         const stage = seconds < 4
-          ? ["Checking the homepage", "Reading robots.txt and the sitemap"]
+          ? ["Reading robots.txt, llms.txt and the public homepage…", "Checking metadata, business schema and sitemap…"]
           : seconds < 10
             ? ["Crawling internal pages", "Checking page titles and headings"]
             : ["Running Google PageSpeed Insights", "Checking keyword positions and niche competitors", "Calculating internal link equity"];
@@ -1459,7 +1562,7 @@
       }, 900);
 
       try {
-        const response = await fetch(AUDIT_API_URL, {
+        const response = await fetch(new URL(AUDIT_API_URL, location.href), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ website: targetUrl.href, country, ...(keywords ? { keywords } : {}) }),
@@ -1473,17 +1576,19 @@
         }
         if (!result?.scan || !Array.isArray(result.categories)) throw new Error("The audit service returned an incomplete report. Please try again.");
         clearInterval(progressTimer);
-        document.getElementById("scan-progress").style.width = "100%";
-        document.getElementById("scan-subtitle").textContent = "Live audit complete";
-        document.getElementById("vf-status").textContent = "Your live crawl and checks are ready.";
-        vfImg.classList.add("visible");
-        renderLiveReport(result, country);
+        if (run !== combinedScan) return;
+        try { sessionStorage.setItem(cachedAuditKey, JSON.stringify({ path: reportUrl.search, savedAt: Date.now(), result })); } catch {}
+        applyFullResult(run, result, country);
       } catch (error) {
         clearInterval(progressTimer);
+        if (run !== combinedScan) return;
         const message = error.name === "TimeoutError" ? "The browser timed out waiting for the audit service. Please retry."
           : error instanceof TypeError ? "The browser could not receive a report from the audit service. Check your connection and retry."
           : error.message || "The scan could not finish. Please retry.";
-        showScanError(message);
+        run.deep = 'error';
+        run.error = message;
+        pendingFullStatus.textContent = message;
+        finishCombinedScan(run);
       }
     }
 
@@ -1494,6 +1599,21 @@
 
     let leadGateAction = 'roadmap';
     window.openLeadGate = action => {
+      const run = combinedScan;
+      if (run?.aeo?.unlocked) {
+        if (action === 'pdf') void downloadCombinedPdf();
+        else if (window.activeAuditResult) unlockRoadmap(window.activeAuditResult);
+        return;
+      }
+      if (run?.quick === 'ready') {
+        run.afterUnlock = action;
+        document.getElementById('quick-email')?.focus();
+        return;
+      }
+      if (run?.quick === 'pending') {
+        document.getElementById('audit-delivery-status').textContent = 'The AEO & GEO checks are finishing. Please wait a moment.';
+        return;
+      }
       leadGateAction = action;
       const dialog = document.getElementById('lead-gate');
       dialog.classList.add('open');
@@ -1517,6 +1637,32 @@
       link.remove();
       setTimeout(() => URL.revokeObjectURL(url), 30000);
     }
+    async function downloadCombinedPdf(lead) {
+      const result = window.activeAuditResult;
+      const run = combinedScan;
+      const button = document.getElementById('audit-download-pdf');
+      const feedback = document.getElementById('audit-delivery-status');
+      if (!result || !run?.aeo?.unlocked || button.disabled) return;
+      button.disabled = true;
+      feedback.textContent = 'Preparing your combined audit PDF…';
+      try {
+        const { reportToken, ...report } = result;
+        const response = await fetch(new URL('./audit-report', new URL(AUDIT_API_URL, location.href)), {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ downloadOnly:!lead, email:lead?.email, report, token:reportToken, aeoReport:run.aeo.report, aeoToken:run.aeo.reportToken }),
+          signal: AbortSignal.timeout(26000)
+        });
+        const data = await response.json();
+        if (!response.ok || !data.pdf || !data.filename) throw new Error(data.error || 'The audit PDF could not be prepared.');
+        if (run !== combinedScan) return;
+        downloadAudit(data);
+        feedback.textContent = lead
+          ? (data.emailed ? 'Combined PDF downloaded and accepted for email delivery.' : 'Combined PDF downloaded. Email delivery could not be confirmed.')
+          : 'Combined PDF downloaded.';
+      } catch (error) {
+        if (run === combinedScan) feedback.textContent = error.message || 'The audit PDF could not be downloaded.';
+      } finally { button.disabled = false; }
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
       const form = document.getElementById('lead-gate-form');
@@ -1535,9 +1681,9 @@
         try {
           const email = form.elements.email.value.trim();
           const {reportToken, ...report} = result;
-          const response = await fetch(new URL('./audit-report', AUDIT_API_URL), {
+          const response = await fetch(new URL('./audit-report', new URL(AUDIT_API_URL, location.href)), {
             method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'},
-            body:JSON.stringify({email,phone:form.elements.phone.value.trim(),report,token:reportToken}),
+            body:JSON.stringify({email,report,token:reportToken}),
             signal:AbortSignal.timeout(26000)
           });
           const data = await response.json();
@@ -1574,9 +1720,10 @@
     if (urlParams.has('setup')) document.getElementById('domain-input').value = urlParams.get('setup');
     if (urlParams.get("domain")) {
       document.getElementById("domain-input").value = urlParams.get("domain");
-      startScan(urlParams.get("domain"));
+      const linkedKeywords = (urlParams.get('keywords') || '').split(',').map(value => value.trim()).filter(Boolean).slice(0,5);
+      startScan(urlParams.get("domain"), linkedKeywords.length ? linkedKeywords : undefined, document.getElementById("search-country").value, true);
     }
   </script>
-  <div class="lead-gate" id="lead-gate" role="dialog" aria-modal="true" aria-labelledby="lead-gate-title"><form class="lead-gate-card" id="lead-gate-form"><h2 id="lead-gate-title">Unlock Full PDF Report &amp; 30/60/90-Day Roadmap</h2><p>Enter your email to receive the audit PDF and unlock the detailed action plan.</p><label>Email address (required)<input name="email" type="email" autocomplete="email" required></label><label>WhatsApp / Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label><p id="lead-gate-status" role="status"></p><div class="lead-gate-actions"><button class="seo-button" type="submit">Email and download PDF</button><button class="seo-button" id="audit-print-fallback" type="button" hidden>Print or save without email</button><button id="lead-gate-close" class="seo-button" type="button">Cancel</button></div></form></div>
+  <div class="lead-gate" id="lead-gate" role="dialog" aria-modal="true" aria-labelledby="lead-gate-title"><form class="lead-gate-card" id="lead-gate-form"><h2 id="lead-gate-title">Unlock Full PDF Report &amp; 30/60/90-Day Roadmap</h2><p>Enter your email to receive the audit PDF and unlock the detailed action plan.</p><label>Email address (required)<input name="email" type="email" autocomplete="email" required></label><p id="lead-gate-status" role="status"></p><div class="lead-gate-actions"><button class="seo-button" type="submit">Email and download PDF</button><button class="seo-button" id="audit-print-fallback" type="button" hidden>Print or save without email</button><button id="lead-gate-close" class="seo-button" type="button">Cancel</button></div></form></div>
 </body>
 </html>

@@ -117,7 +117,7 @@ async function writePrerenderedPages(outputDirectory, homeTemplate) {
   }
 }
 
-async function prepareAuditPage(outputDirectory) {
+async function prepareAuditPage(outputDirectory, bundle) {
   const directory = join(outputDirectory, 'audit');
   const minifyCss = (filename, code) => transform({ filename, code, minify: true }).code;
   const filenames = await readdir(directory);
@@ -132,7 +132,12 @@ async function prepareAuditPage(outputDirectory) {
   const auditPath = join(directory, 'index.html');
   const auditApiUrl = (process.env.VITE_AUDIT_API_URL || '').trim();
   const auditHtml = await readFile(auditPath, 'utf8');
+  const entry = Object.values(bundle).find(item => item.type === 'chunk' && item.name === 'aeo-funnel' && item.isEntry);
+  if (!entry) throw new Error('Missing the AEO scanner entry.');
+  const assets = [...entry.viteMetadata.importedCss].map(file => `<link rel="stylesheet" href="/${file}" />`);
+  assets.push(`<script type="module" src="/${entry.fileName}"></script>`);
   const page = auditHtml
+    .replace('<!-- AEO_QUICK_SCAN_ASSETS -->', assets.join('\n  '))
     .replace(/<style>([\s\S]*?)<\/style>/, (_, css) => `<style>${minifyCss('audit-inline.css', Buffer.from(css))}</style>`)
     .replace(/<meta name="seo360-audit-api-url" content=""\s*\/>/, () =>
       `<meta name="seo360-audit-api-url" content="${auditApiUrl.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}" />`);
@@ -191,7 +196,7 @@ function staticRoutePages() {
       ].join('\n');
       await writeFile(join(outputDirectory, 'sitemap.xml'), sitemap, 'utf8');
 
-      await prepareAuditPage(outputDirectory);
+      await prepareAuditPage(outputDirectory, bundle);
     },
   };
 }
@@ -204,6 +209,7 @@ export default defineConfig({
         main: resolve('index.html'),
         'inner-pages': resolve('src/inner-pages.css'),
         showcase: resolve('automotive-showcase/index.html'),
+        'aeo-funnel': resolve('src/aeo/main.tsx'),
       },
     },
   },
