@@ -51,8 +51,7 @@ function Status({ value }) {
 }
 
 export default function AeoVisibilityPage() {
-  const params = new URLSearchParams(window.location.search);
-  const [site, setSite] = useState(params.get('site') || '');
+  const [site, setSite] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [report, setReport] = useState(null);
@@ -60,9 +59,12 @@ export default function AeoVisibilityPage() {
   const [scannedAt, setScannedAt] = useState('');
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const prefilled = params.get('site') || '';
+    if (prefilled) setSite(prefilled);
     try {
-      const url = cleanSite(params.get('site'));
-      const saved = readHistory(url.hostname.replace(/^www\./, ''));
+      const url = cleanSite(prefilled);
+      const saved = readHistory(url.hostname.replace(/^www\\./, ''));
       setHistory(saved);
     } catch { /* No prefilled website. */ }
   }, []);
