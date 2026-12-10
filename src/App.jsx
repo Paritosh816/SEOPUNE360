@@ -4,6 +4,7 @@ import { lazy, Suspense, useCallback, useEffect, useState, useRef } from 'react'
 import { projectDetails } from './projectDetails';
 import ServiceDeliverables, { serviceIntro } from './ServiceDeliverables';
 import Brand from './Brand.jsx';
+import AeoVisibilityPage from './aeo/visibility-page.jsx';
 import { showcasePath } from './automotiveShowcase.js';
 const AutomotiveShowcase = lazy(() => import('./AutomotiveShowcase.jsx'));
 const FeaturedDealerships = lazy(() => import('./FeaturedDealerships.jsx'));
@@ -985,7 +986,10 @@ function PageContent({ path, onStart }) {
   let head = intro[page];
   let items = [];
   let body = null;
-  if (service) {
+  if (page === 'ai-visibility') {
+    head = ['AEO & GEO visibility', 'Track AI visibility', 'with measured signals.', 'Review observed website signals and compare readiness scans over time. Direct AI rankings and citations are not included in this check.'];
+    body = <AeoVisibilityPage />;
+  } else if (service) {
     head = ['Our services', service.title, 'for business growth.', service.summary];
     body = <><section className="section"><div className="container detail-layout"><div><p className="eyebrow">What’s included</p><h2>Focused work, <span>built around your goals.</span></h2><p>{serviceIntro(service.id) || service.summary}</p><div className="context-links">{serviceNextSteps[service.id]}</div><RequirementButton className="button" onStart={onStart} serviceId={service.id}>Discuss this service <ArrowIcon /></RequirementButton></div><ul className="detail-points">{service.items.map((item) => <li key={item}><span>↗</span>{item}</li>)}</ul></div></section><ServiceDeliverables id={service.id} />{service.id === 'branding' ? <BrandingPortfolio onStart={onStart} /> : <ServiceClientPortfolio service={service} />}</>;
   } else if (page === 'services') items = services;
