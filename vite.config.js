@@ -46,6 +46,7 @@ const routes = [
   ['/process/', 'Our Process', 'See how a SEOPune360 project moves from discovery through launch and support.'],
   ['/contact/', 'Contact SEOPune360', 'Start a conversation about your website, search visibility, or business growth goals.'],
   ['/growth-plan/', 'Build My Growth Plan', 'Get a suggested growth service and practical first 90-day sequence based on your business goal.'],
+  ['/ai-visibility/', 'AEO & GEO Visibility Dashboard', 'Private test workspace for measured AI search readiness checks.'],
   ['/sitemap/', 'SEOPune360 Sitemap', 'Browse all SEOPune360 pages, services, client stories, and industries.'],
 ];
 
@@ -157,12 +158,13 @@ function staticRoutePages() {
         const canonical = `https://seopune360.com${path}`;
         const escapedTitle = title.replaceAll('&', '&amp;');
         const escapedDescription = description.replaceAll('&', '&amp;');
+        const robots = path === '/ai-visibility/' ? '<meta name="robots" content="noindex, nofollow" />\n  ' : '';
         const page = html
           .replace(/<title>[^<]*<\/title>/, `<title>${escapedTitle} | SEOPune360</title>`)
           .replace(/(<meta\s+name="description"\s+content=")[^"]*("\s*\/>)/, `$1${escapedDescription}$2`)
           .replace(/(<meta\s+property="og:title"\s+content=")[^"]*("\s*\/>)/, `$1${escapedTitle} | SEOPune360$2`)
           .replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${canonical}" />`)
-          .replace('</head>', `<link rel="canonical" href="${canonical}" />\n  <link rel="stylesheet" href="/${innerCss}" />\n  </head>`);
+          .replace('</head>', `${robots}<link rel="canonical" href="${canonical}" />\n  <link rel="stylesheet" href="/${innerCss}" />\n  </head>`);
         const outputPath = join(outputDirectory, path.slice(1), 'index.html');
         await mkdir(dirname(outputPath), { recursive: true });
         await writeFile(outputPath, page, 'utf8');
@@ -180,7 +182,7 @@ function staticRoutePages() {
         await writeFile(outputPath, '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=' + target + '"><link rel="canonical" href="https://seopune360.com' + target + '"><title>Industry page moved | SEOPune360</title></head><body><a href="' + target + '">Explore this industry</a></body></html>', 'utf8');
       }
 
-      const sitemapUrls = ['/', '/audit/', ...routes.map(([path]) => path)];
+      const sitemapUrls = ['/', '/audit/', ...routes.map(([path]) => path).filter(path => path !== '/ai-visibility/')];
       const escapeXml = (value) => value
         .replaceAll('&', '&amp;')
         .replaceAll('<', '&lt;')
