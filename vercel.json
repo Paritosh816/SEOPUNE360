@@ -1,15 +1,6 @@
 {
   "headers": [
     {
-      "source": "/ai-visibility/:path*",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow, noarchive"
-        }
-      ]
-    },
-    {
       "source": "/automotive-showcase/:path*",
       "headers": [
         {
