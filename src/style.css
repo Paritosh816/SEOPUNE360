@@ -154,6 +154,18 @@ h3 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -.035em; }
   white-space: nowrap;
 }
 .header-call:hover { background: rgba(57,225,197,.13); }
+.aeo-scan-link {
+  min-height: 40px;
+  padding: 9px 13px;
+  border: 1px solid var(--aqua);
+  border-radius: 8px;
+  background: var(--aqua);
+  color: #072027;
+  font-size: .82rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.aeo-scan-link:hover { background: var(--aqua-bright); color: #072027; }
 .mega-menu {
   position: absolute;
   z-index: 55;
@@ -799,6 +811,7 @@ a.content-card:hover { transform:translateY(-4px); border-color:rgba(51,225,208,
   .accordion-content a { display:flex; min-height:38px; align-items:center; justify-content:space-between; padding-right:8px; color:#b8cdca; font-size:.88rem; }
   .accordion-content a:hover { color: var(--aqua); }
   .mobile-call { display: flex; width: 100%; justify-content: space-between; margin-top: 13px; }
+  .mobile-scan-link { display: flex; width: 100%; justify-content: space-between; margin-top: 13px; }
   .hero { min-height: 0; padding-top: 70px; }
   .hero-grid { grid-template-columns: 1fr; gap: 38px; }
   .hero-copy { max-width: 760px; padding-bottom: 0; }

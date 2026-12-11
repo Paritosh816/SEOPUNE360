@@ -364,6 +364,7 @@ function Header({ onStart }) {
               <div className="mega-columns">{group.columns.map((column) => <div className="mega-column" key={column.title}><h3>{column.title}</h3>{column.items.map(([label, description, href]) => <a className="mega-link" href={href} key={label} onClick={closeMenus}><span><b>{label}</b><small>{description}</small></span><ArrowIcon /></a>)}</div>)}</div>
             </div>
           </div>)}
+          <a className="button aeo-scan-link" href="https://aeo.seopune360.com" target="_blank" rel="noopener noreferrer">Free AEO/GEO Scan</a>
         </nav>
         <RequirementButton className="button header-call" onStart={onStart}>Send a project brief <ArrowIcon /></RequirementButton>
         <button className={'menu-toggle' + (mobileOpen ? ' is-open' : '')} aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => setMobileOpen((value) => !value)}>
@@ -376,6 +377,7 @@ function Header({ onStart }) {
             <button className="accordion-trigger" aria-expanded={mobileGroup === group.id} onClick={() => setMobileGroup((current) => current === group.id ? '' : group.id)}>{group.label}<span /></button>
             {mobileGroup === group.id && <div className="accordion-content">{mobileLinks(group).map(([label, href]) => <a href={href} key={label} onClick={closeMenus}>{label}<ArrowIcon /></a>)}</div>}
           </div>)}
+          <a className="button aeo-scan-link mobile-scan-link" href="https://aeo.seopune360.com" target="_blank" rel="noopener noreferrer" onClick={closeMenus}>Free AEO/GEO Scan <ArrowIcon /></a>
           <RequirementButton className="button header-call mobile-call" onStart={(trigger) => {
             closeMenus();
             onStart(trigger.closest('.site-header').querySelector('.menu-toggle'));
