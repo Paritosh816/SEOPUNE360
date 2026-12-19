@@ -509,18 +509,89 @@ function ProjectCover({ client }) {
   </div>;
 }
 
-function ClientSelector({ activeIndustry, setActiveIndustry }) {
-  const matching = activeIndustry === 'All industries' ? clients : clients.filter((client) => client.industries.includes(activeIndustry));
-  return <section className="client-section section" id="clients"><div className="container">
-    <div className="client-heading"><p className="eyebrow">The businesses behind our work</p><h2>Distinctive brands.<br /><span>Different paths to growth.</span></h2><p>Explore each client, the services behind the project, and the work in context.</p></div>
-    <div className="client-browser">
-      <div className="industry-list" role="tablist" aria-label="Filter clients by industry">{industries.map((industry) => <button className={'industry-tab' + (activeIndustry === industry.id ? ' active' : '')} key={industry.id} role="tab" id={'industry-' + industry.id.replaceAll(' ', '-')} aria-selected={activeIndustry === industry.id} aria-controls="industry-panel" onClick={() => setActiveIndustry(industry.id)}>{industry.label}<span><ArrowIcon /></span></button>)}</div>
-      <div className="industry-results" id="industry-panel" role="tabpanel" aria-labelledby={'industry-' + activeIndustry.replaceAll(' ', '-')}>
-        <div className="client-box-grid">{clients.map((client) => <PortfolioCard key={client.id} item={client} hidden={!matching.includes(client)} priority={matching.indexOf(client) >= 0 && matching.indexOf(client) < 3} />)}</div>
-        <div className="industry-footer"><span aria-live="polite">{matching.length} {matching.length === 1 ? 'client' : 'clients'}</span><a href="/portfolio/">Browse by service ↗</a></div>
+const internationalClients = [
+  {
+    id: 'eastern-queens-boxing-club',
+    location: 'QUEENS VILLAGE · NEW YORK · USA',
+    coordinates: '40.71° N · 73.73° W',
+    service: 'Search engine optimization',
+    summary: 'SEO work for a Queens boxing club serving athletes and families across its community.',
+  },
+  {
+    id: 'krave-kratom',
+    location: 'SANTEE · CALIFORNIA · USA',
+    coordinates: '32.84° N · 116.97° W',
+    service: 'Search engine optimization',
+    summary: 'Search optimization for a US ecommerce brand and its product catalogue.',
+  },
+  {
+    id: 'adi-dev',
+    location: 'WAHROONGA · NSW · AUSTRALIA',
+    coordinates: '33.72° S · 151.12° E',
+    service: 'Website development',
+    summary: 'A service-led website for an Australian construction support business.',
+  },
+].map((selection, index) => {
+  const client = clients.find((item) => item.id === selection.id);
+  const preview = client && projectGallery(client)[0];
+  return client && preview ? {
+    ...selection,
+    number: String(index + 1).padStart(2, '0'),
+    name: client.name,
+    preview: preview.src,
+    previewAlt: preview.title ? preview.title + ' — ' + client.name : client.name + ' project preview',
+    caseStudy: '/case-studies/' + client.id + '/',
+  } : null;
+}).filter(Boolean);
+
+function InternationalClients() {
+  const [activeId, setActiveId] = useState(internationalClients[0]?.id || '');
+  return <section className="international-section section" id="international-clients" aria-labelledby="international-title">
+    <div className="container">
+      <div className="international-heading">
+        <div>
+          <p className="eyebrow">INTERNATIONAL WORK</p>
+          <h2 id="international-title">Built in Pune. <span>Trusted worldwide.</span></h2>
+          <p>Selected projects for businesses building their next chapter across borders.</p>
+        </div>
+        <a className="international-portfolio-link" href="/portfolio/">View full portfolio <span aria-hidden="true">↗</span></a>
+      </div>
+      <div className="international-accordion" role="list" aria-label="Selected international client projects">
+        {internationalClients.map((client) => {
+          const expanded = activeId === client.id;
+          const panelId = 'international-project-' + client.id;
+          return <article className={'international-panel' + (expanded ? ' is-active' : '')} key={client.id} role="listitem" onMouseEnter={() => setActiveId(client.id)}>
+            <button
+              className="international-panel-trigger"
+              type="button"
+              aria-label={'Show ' + client.name + ' project'}
+              aria-expanded={expanded}
+              aria-controls={panelId}
+              onFocus={() => setActiveId(client.id)}
+              onClick={() => setActiveId(client.id)}
+            >
+              <span className="international-panel-index">{client.number}</span>
+              <span className="international-panel-rail-copy"><strong>{client.name}</strong><small>{client.location}</small></span>
+            </button>
+            <div className={'international-panel-content' + (expanded ? ' is-visible' : '')} id={panelId} aria-hidden={!expanded} inert={!expanded}>
+              <div className="international-preview">
+                <div className="international-preview-bar"><span><i /><i /><i /></span><small>PROJECT PREVIEW</small><span>{client.number}</span></div>
+                <img src={client.preview} alt={client.previewAlt} loading="lazy" decoding="async" />
+                <span className="international-preview-caption">{client.name}</span>
+              </div>
+              <div className="international-project-copy">
+                <div className="international-project-meta"><span>{client.location}</span><small>{client.coordinates}</small></div>
+                <span className="international-service-pill">{client.service}</span>
+                <h3>{client.name}</h3>
+                <p>{client.summary}</p>
+                <a className="international-case-link" href={client.caseStudy}>View case study <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>;
+        })}
       </div>
     </div>
-  </div></section>;
+  </section>;
 }
 
 function CampaignJourney({ client }) {
@@ -1106,7 +1177,6 @@ function PageContent({ path, onStart }) {
 function App({ pathname = '/' }) {
   const cleanPath = pathname.replace(/\/+$/, '');
   const path = cleanPath ? cleanPath + '/' : '/';
-  const [activeIndustry, setActiveIndustry] = useState('All industries');
   const [activeService, setActiveService] = useState('seo');
   const [activeCase, setActiveCase] = useState(caseStudies[0].id);
   const [cookieOpen, setCookieOpen] = useState(false);
@@ -1138,7 +1208,7 @@ function App({ pathname = '/' }) {
 
   return <div className="page-shell">
     <Header onStart={startPageRequirements} />
-    <main>{path === '/' ? <><Hero /><AuditSection /><ClientSelector activeIndustry={activeIndustry} setActiveIndustry={setActiveIndustry} /><Services activeService={activeService} setActiveService={setActiveService} onStart={startRequirements} /><CaseStudies activeCase={activeCase} setActiveCase={setActiveCase} /><Process /><WhyUs /><HomeQuestions /></> : <PageContent path={path} onStart={startRequirements} />}</main>
+    <main>{path === '/' ? <><Hero /><AuditSection /><InternationalClients /><Services activeService={activeService} setActiveService={setActiveService} onStart={startRequirements} /><CaseStudies activeCase={activeCase} setActiveCase={setActiveCase} /><Process /><WhyUs /><HomeQuestions /></> : <PageContent path={path} onStart={startRequirements} />}</main>
     <Footer onCookieSettings={() => setCookieOpen(true)} onLegal={setLegalTitle} onStart={startPageRequirements} showProjectBanner={showProjectBanner} />
     {cookieNoticeOpen && <CookieNotice onAccept={() => { applyCookiePreferences({ analytics: true, marketing: true, functional: true }); setCookieNoticeOpen(false); }} onReject={() => { applyCookiePreferences({ analytics: false, marketing: false, functional: false }); setCookieNoticeOpen(false); }} onSettings={() => setCookieOpen(true)} />}
     {cookieOpen && <CookieDialog onClose={() => setCookieOpen(false)} onSaved={() => setCookieNoticeOpen(false)} />}
