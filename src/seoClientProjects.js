@@ -16,8 +16,11 @@ export const seoClientProjects = [
     name: 'Eastern Queens Boxing Club',
     website: 'https://www.eqbcny.com/',
     industries: ['Sports & Fitness'],
+    serviceTypes: ['SEO', 'AEO', 'GEO'],
+    serviceIds: ['seo', 'geo'],
     tone: 'case-software',
-    description: 'Search engine optimization for Eastern Queens Boxing Club, a boxing club in Queens, New York.',
+    description: 'Search optimization for Eastern Queens Boxing Club across SEO, answer engine optimization (AEO), and generative engine optimization (GEO).',
+    scope: ['Search Engine Optimization', 'Answer Engine Optimization', 'Generative Engine Optimization'],
     capture: {
       src: '/images/client-projects/eastern-queens-boxing-club-homepage.jpg',
       title: 'Eastern Queens Boxing Club homepage',
