@@ -10,8 +10,7 @@ const FeaturedDealerships = lazy(() => import('./FeaturedDealerships.jsx'));
 const ServiceRequirementFlow = lazy(() => import('./ServiceRequirementFlow.jsx'));
 const CONTACT_EMAIL = 'seopune360@gmail.com';
 const WHATSAPP_URL = 'https://api.whatsapp.com/send?phone=918483837969';
-import { homeQuestions, siteUrl, linkedInUrl as LINKEDIN_URL } from './home-readiness.js';
-function LinkedInIcon() { return <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="currentColor"><path d="M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9C2 21.3 2.7 22 3.55 22h16.9c.85 0 1.55-.7 1.55-1.55V3.55C22 2.7 21.3 2 20.45 2ZM8.08 18.75H5.1V9.2h2.98v9.55ZM6.59 7.89a1.73 1.73 0 1 1 0-3.46 1.73 1.73 0 0 1 0 3.46Zm12.16 10.86h-2.98V14.1c0-1.11-.02-2.55-1.56-2.55-1.56 0-1.8 1.22-1.8 2.47v4.73H9.43V9.2h2.86v1.3h.04a3.14 3.14 0 0 1 2.83-1.55c3.03 0 3.59 2 3.59 4.59v5.21Z" /></svg>; }
+import { homeQuestions, siteUrl } from './home-readiness.js';
 
 const websiteProjects = [
   {
@@ -787,20 +786,6 @@ function Process() {
   </div></section>;
 }
 
-function WhyUs() {
-  const points = [
-    ['Customer understanding', 'Strategy shaped around your audience, buying decisions, and business goals.'],
-    ['One connected growth plan', 'Search, website, and lead generation work together instead of in silos.'],
-    ['Clear, useful reporting', 'Understand what is changing and what the team recommends next.'],
-    ['Built for long-term progress', 'Improve the foundations, measure outcomes, and keep learning over time.'],
-  ];
-  return (
-    <section className="why-section section" id="about">
-      <div className="container why-layout"><div className="why-copy"><p className="eyebrow">Why SEOPune360</p><h2>More than a website.<br /><span>A partner in your growth.</span></h2><p>Good digital work starts with understanding your business. We bring search, web, and growth thinking together to help people find you, trust you, and take the next step.</p><a className="button button-outline" href={'mailto:' + CONTACT_EMAIL + '?subject=Let%E2%80%99s%20talk%20about%20growth'}>Let’s talk about your goals <ArrowIcon /></a><a className="agency-linkedin" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer"><LinkedInIcon /> Connect on LinkedIn</a></div><div className="why-points">{points.map(([title, body], index) => <article className="why-point" key={title}><span>0{index + 1}</span><div><h3>{title}</h3><p>{body}</p></div><i><ArrowIcon /></i></article>)}</div></div>
-    </section>
-  );
-}
-
 function AuditSection() {
   return (
     <section className="audit-section section" id="audit">
@@ -1165,7 +1150,7 @@ function PageContent({ path, onStart }) {
     </div></section>;
   } else if (page === 'industries') items = industries.filter((item) => item.id !== 'All industries');
   else if (page === 'process') body = <Process />;
-  else if (page === 'about') body = <><WhyUs /><div className="container context-links about-work-links"><p>Explore <a href="/case-studies/">published client projects</a> or see <a href="/process/">how we plan and deliver a project</a>.</p></div></>;
+  else if (page === 'about') body = <><div className="container context-links about-work-links"><p>Explore <a href="/case-studies/">published client projects</a> or see <a href="/process/">how we plan and deliver a project</a>.</p></div></>;
   else if (page === 'contact') body = null;
   else if (page === 'growth-plan') body = <GrowthPlanPage />;
   else if (page === 'sitemap') {
