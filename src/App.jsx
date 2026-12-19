@@ -641,21 +641,33 @@ function BrandingPortfolio({ onStart }) {
 }
 
 function ServiceClientMarquee({ service }) {
-  const projects = service.clientIds
-    .map((id) => clients.find((client) => client.id === id))
-    .filter(Boolean);
+  const projects = service.clientIds.map((id) => clients.find((client) => client.id === id)).filter(Boolean);
   if (!projects.length) return <p className="service-client-empty">Client examples for this service will appear here.</p>;
-
   const loopClients = Array.from({ length: Math.max(5, projects.length) }, (_, index) => projects[index % projects.length]);
   const group = (duplicate) => <div className="service-client-marquee-group" aria-hidden={duplicate || undefined} key={duplicate ? 'duplicate' : 'primary'}>
-    {loopClients.map((client, index) => <span className="service-client-marquee-name" key={client.id + '-' + index}>{client.name}</span>)}
+    {loopClients.map((client, index) => {
+      const logo = client.logo || client.logoUrl;
+      const preview = client.portfolioPreview || client.gallery?.[0]?.src;
+      const industryLocation = [client.type || client.industries?.join(' / '), client.location || client.serviceNote].filter(Boolean).join(' • ');
+      const headline = client.headline || client.description || service.title + ' project';
+      const initials = client.name.split(/\\s+/).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
+      return <article className="service-client-card" key={client.id + '-' + index}>
+        <header className="service-client-card-header">
+          {logo ? <img className="service-client-card-logo" src={logo} alt="" loading="lazy" /> : <span className="service-client-card-monogram" aria-hidden="true">{initials}</span>}
+          <span className="service-client-card-heading"><strong>{client.name}</strong><small>{industryLocation || 'Client project'}</small></span>
+        </header>
+        <div className="service-client-card-proof">
+          {preview ? <img className="service-client-card-preview" src={preview} alt="" loading="lazy" /> : <div className="service-client-card-wireframe" aria-hidden="true"><i /><i /><i /></div>}
+          <span className="service-client-card-outcome">{headline}</span>
+        </div>
+        <footer><span className="service-client-card-deliverable">{service.items[0]}</span></footer>
+      </article>;
+    })}
   </div>;
-
-  return <div className="service-client-marquee" role="group" aria-label={'Clients served: ' + projects.map((client) => client.name).join(', ')}>
+  return <div className="service-client-marquee" role="group" aria-label={'Client project templates for ' + service.title + ': ' + projects.map((client) => client.name).join(', ')}>
     <div className="service-client-marquee-track">{group(false)}{group(true)}</div>
   </div>;
 }
-
 function Services({ activeService, setActiveService, onStart }) {
   const [pendingService, setPendingService] = useState(null);
   const hoverIntentTimer = useRef(null);
@@ -723,8 +735,8 @@ function Services({ activeService, setActiveService, onStart }) {
                     <div className="service-accordion-deliverables" aria-label="Included services">
                       {service.items.map((item) => <span className="service-deliverable" key={item}>{item}</span>)}
                     </div>
-                    <ServiceClientMarquee service={service} />
                     <RequirementButton className="service-accordion-cta" onStart={onStart} serviceId={service.id}>Start project <ArrowIcon /></RequirementButton>
+                    <ServiceClientMarquee service={service} />
                   </div>
                 </div>
               </div>
