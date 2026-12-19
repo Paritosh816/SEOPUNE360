@@ -665,9 +665,12 @@ function Services({ activeService, setActiveService, onStart }) {
       window.clearTimeout(hoverIntentTimer.current);
       hoverIntentTimer.current = null;
     }
+    setPendingService(null);
   };
 
-  useEffect(() => () => clearHoverIntent(), []);
+  useEffect(() => () => {
+    if (hoverIntentTimer.current) window.clearTimeout(hoverIntentTimer.current);
+  }, []);
 
   const scheduleHoveredService = (serviceId) => {
     if (!window.matchMedia('(hover: hover)').matches || serviceId === activeService) return;
