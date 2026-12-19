@@ -787,20 +787,6 @@ function Process() {
   </div></section>;
 }
 
-function WhyUs() {
-  const points = [
-    ['Customer understanding', 'Strategy shaped around your audience, buying decisions, and business goals.'],
-    ['One connected growth plan', 'Search, website, and lead generation work together instead of in silos.'],
-    ['Clear, useful reporting', 'Understand what is changing and what the team recommends next.'],
-    ['Built for long-term progress', 'Improve the foundations, measure outcomes, and keep learning over time.'],
-  ];
-  return (
-    <section className="why-section section" id="about">
-      <div className="container why-layout"><div className="why-copy"><p className="eyebrow">Why SEOPune360</p><h2>More than a website.<br /><span>A partner in your growth.</span></h2><p>Good digital work starts with understanding your business. We bring search, web, and growth thinking together to help people find you, trust you, and take the next step.</p><a className="button button-outline" href={'mailto:' + CONTACT_EMAIL + '?subject=Let%E2%80%99s%20talk%20about%20growth'}>Let’s talk about your goals <ArrowIcon /></a><a className="agency-linkedin" href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer"><LinkedInIcon /> Connect on LinkedIn</a></div><div className="why-points">{points.map(([title, body], index) => <article className="why-point" key={title}><span>0{index + 1}</span><div><h3>{title}</h3><p>{body}</p></div><i><ArrowIcon /></i></article>)}</div></div>
-    </section>
-  );
-}
-
 function AuditSection() {
   return (
     <section className="audit-section section" id="audit">
@@ -1165,7 +1151,7 @@ function PageContent({ path, onStart }) {
     </div></section>;
   } else if (page === 'industries') items = industries.filter((item) => item.id !== 'All industries');
   else if (page === 'process') body = <Process />;
-  else if (page === 'about') body = <><WhyUs /><div className="container context-links about-work-links"><p>Explore <a href="/case-studies/">published client projects</a> or see <a href="/process/">how we plan and deliver a project</a>.</p></div></>;
+  else if (page === 'about') body = <><div className="container context-links about-work-links"><p>Explore <a href="/case-studies/">published client projects</a> or see <a href="/process/">how we plan and deliver a project</a>.</p></div></>;
   else if (page === 'contact') body = null;
   else if (page === 'growth-plan') body = <GrowthPlanPage />;
   else if (page === 'sitemap') {
@@ -1241,7 +1227,7 @@ function App({ pathname = '/' }) {
 
   return <div className="page-shell">
     <Header onStart={startPageRequirements} />
-    <main>{path === '/' ? <><Hero /><AuditSection /><InternationalClients /><Services activeService={activeService} setActiveService={setActiveService} onStart={startRequirements} /><CaseStudies activeCase={activeCase} setActiveCase={setActiveCase} /><Process /><WhyUs /><HomeQuestions /></> : <PageContent path={path} onStart={startRequirements} />}</main>
+    <main>{path === '/' ? <><Hero /><AuditSection /><InternationalClients /><Services activeService={activeService} setActiveService={setActiveService} onStart={startRequirements} /><CaseStudies activeCase={activeCase} setActiveCase={setActiveCase} /><Process /><HomeQuestions /></> : <PageContent path={path} onStart={startRequirements} />}</main>
     <Footer onCookieSettings={() => setCookieOpen(true)} onLegal={setLegalTitle} onStart={startPageRequirements} showProjectBanner={showProjectBanner} />
     {cookieNoticeOpen && <CookieNotice onAccept={() => { applyCookiePreferences({ analytics: true, marketing: true, functional: true }); setCookieNoticeOpen(false); }} onReject={() => { applyCookiePreferences({ analytics: false, marketing: false, functional: false }); setCookieNoticeOpen(false); }} onSettings={() => setCookieOpen(true)} />}
     {cookieOpen && <CookieDialog onClose={() => setCookieOpen(false)} onSaved={() => setCookieNoticeOpen(false)} />}
