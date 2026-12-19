@@ -1283,8 +1283,6 @@ a.content-card:hover { transform:translateY(-4px); border-color:rgba(51,225,208,
 }
 @media(prefers-reduced-motion:reduce) {
 .industry-tab::before,.client-logo-frame img { transition:none; }
-.service-band,.service-band-copy,.service-points,.service-visual { transition:none; animation:none; }
-.service-band:hover { transform:none; box-shadow:none; }
 }
 /* Centre dropdowns on the header so their width stays inside the viewport. */
 .site-header .nav-item { position: static; }
