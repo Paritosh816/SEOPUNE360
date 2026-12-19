@@ -651,7 +651,7 @@ function ServiceClientMarquee({ service }) {
     {loopClients.map((client, index) => <span className="service-client-marquee-name" key={client.id + '-' + index}>{client.name}</span>)}
   </div>;
 
-  return <div className="service-client-marquee" aria-label={'Clients served: ' + projects.map((client) => client.name).join(', ')}>
+  return <div className="service-client-marquee" role="group" aria-label={'Clients served: ' + projects.map((client) => client.name).join(', ')}>
     <div className="service-client-marquee-track">{group(false)}{group(true)}</div>
   </div>;
 }
