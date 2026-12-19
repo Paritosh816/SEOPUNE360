@@ -86,7 +86,10 @@ const services = [
   { id: 'branding', number: '04', title: 'Business Branding', summary: 'Create a distinctive, consistent brand that helps customers recognize and trust your business.', items: ['Brand positioning and messaging', 'Visual identity and logo systems', 'Brand guidelines and collateral'], type: 'branding' },
   { id: 'development', number: '05', title: 'Website Development', summary: 'Build a fast, accessible website that is ready to support your next stage of growth.', items: ['Responsive front-end development', 'CMS and integrations', 'Performance and accessibility'], type: 'development' },
   { id: 'growth', number: '06', title: 'Total Business Growth', summary: 'Connect search, content, and website improvements into a focused growth plan.', items: ['SEO and content planning', 'Website conversion improvements', 'Measurement and iteration'], type: 'growth' },
-];
+].map((service) => ({
+  ...service,
+  clientIds: clients.filter((client) => client.serviceIds?.includes(service.id)).map((client) => client.id),
+}));
 
 const auditItems = [
   ['Search visibility', 'On-page and local search foundations'],
@@ -629,19 +632,6 @@ function ClientProjectPage({ client }) {
   </div></section>;
 }
 
-function ServiceIllustration({ type }) {
-  return <div className={'service-visual service-visual-' + type} aria-hidden="true">
-    <div className="service-visual-grain" />
-    {type === 'search' && <div className="search-window"><div className="window-chrome"><i /><i /><i /><span>seopune360.com / search</span></div><div className="search-content"><span className="search-chip">GOOGLE SEARCH</span><b>Find the<br /><em>right business.</em></b><div className="search-line"><i /> Find the right service <span>↗</span></div><div className="search-result"><b>SEOPune360</b><span>SEO that helps your business get found.</span></div></div></div>}
-    {type === 'ai' && <div className="orbit-graphic"><span className="orbit orbit-a" /><span className="orbit orbit-b" /><span className="orbit-core">AI</span><b>SEARCH<br />SIGNALS</b></div>}
-    {type === 'leads' && <div className="lead-funnel"><span className="funnel-step">DISCOVER</span><span className="funnel-step">ENGAGE</span><span className="funnel-step">ENQUIRE</span><i>↘</i></div>}
-    {type === 'branding' && <div className="brand-system"><div className="brand-system-label"><span>IDENTITY SYSTEM</span><b>01 / BRAND</b></div><div className="brand-system-lockup"><span className="brand-system-mark">B</span><div><strong>YOUR BRAND</strong><small>POSITIONING · VOICE · IDENTITY</small></div></div><div className="brand-system-colors"><i /><i /><i /><i /></div><div className="brand-system-type"><b>Aa</b><span>Distinctive by design</span></div></div>}
-    {type === 'development' && <div className="code-window"><div className="window-chrome"><i /><i /><i /><span>responsive-build.jsx</span></div><pre><b>&lt;section</b> className=<em>"fast"</em><b>&gt;</b>{'\\n'}  <i>accessible</i> <u>responsive</u>{'\\n'}  <strong>made for growth</strong>{'\\n'}<b>&lt;/section&gt;</b></pre></div>}
-    {type === 'growth' && <div className="growth-wheel"><span>SEARCH</span><span>CONTENT</span><span>WEBSITE</span><span>LEADS</span><b>GROW<br />WITH<br />INTENT</b></div>}
-    <span className="visual-label">SEOPUNE360 <i /> GROWTH STUDIO</span>
-  </div>;
-}
-
 function BrandingPortfolio({ onStart }) {
   return <section className="section branding-portfolio" aria-labelledby="branding-work-title"><div className="container">
     <div className="branding-portfolio-heading"><p className="eyebrow">Selected brand work</p><h2 id="branding-work-title">Identity work, made <span>for real businesses.</span></h2><p>A selection of logo and brand identity artwork supplied for SEOPune360 client projects.</p></div>
@@ -650,65 +640,93 @@ function BrandingPortfolio({ onStart }) {
   </div></section>;
 }
 
-function ServiceMarquee({ serviceId, exiting = false, entering = false }) {
-  const projects = clients
-    .filter((client) => client.serviceIds?.includes(serviceId))
-    .map((client) => ({
-      id: client.id,
-      name: client.name,
-      preview: client.gallery?.[0]?.src || client.portfolioPreview || client.logo || client.artworks?.[0]?.src,
-    }))
-    .filter((client) => client.preview);
+function ServiceClientMarquee({ service }) {
+  const projects = service.clientIds
+    .map((id) => clients.find((client) => client.id === id))
+    .filter(Boolean);
+  if (!projects.length) return <p className="service-client-empty">Client examples for this service will appear here.</p>;
 
-  if (!projects.length) return null;
-
-  // Repeat short client lists enough times to keep the backdrop filled at every viewport width.
-  const cards = Array.from({ length: Math.max(5, projects.length) }, (_, index) => projects[index % projects.length]);
-  const group = (copy) => <div className="service-marquee-group" key={copy} aria-hidden={copy === 'duplicate' || undefined}>
-    {cards.map((project, index) => <div className="service-marquee-card" key={project.id + '-' + index}>
-      <img src={project.preview} alt="" loading="lazy" decoding="async" />
-      <span>{project.name}</span>
-    </div>)}
+  const loopClients = Array.from({ length: Math.max(5, projects.length) }, (_, index) => projects[index % projects.length]);
+  const group = (duplicate) => <div className="service-client-marquee-group" aria-hidden={duplicate || undefined} key={duplicate ? 'duplicate' : 'primary'}>
+    {loopClients.map((client, index) => <span className="service-client-marquee-name" key={client.id + '-' + index}>{client.name}</span>)}
   </div>;
 
-  return <div className={'service-marquee' + (exiting ? ' is-exiting' : '') + (entering ? ' is-entering' : '')} aria-hidden="true">
-    <div className="service-marquee-track">{group('primary')}{group('duplicate')}</div>
-    <div className="service-marquee-wash" />
+  return <div className="service-client-marquee" aria-label={'Clients served: ' + projects.map((client) => client.name).join(', ')}>
+    <div className="service-client-marquee-track">{group(false)}{group(true)}</div>
   </div>;
 }
 
 function Services({ activeService, setActiveService, onStart }) {
-  const current = services.find((service) => service.id === activeService) || services[0];
-  const [transition, setTransition] = useState(null);
-  const transitionTimer = useRef(null);
+  const [pendingService, setPendingService] = useState(null);
+  const hoverIntentTimer = useRef(null);
 
-  useEffect(() => () => {
-    if (transitionTimer.current) window.clearTimeout(transitionTimer.current);
-  }, []);
+  const clearHoverIntent = () => {
+    if (hoverIntentTimer.current) {
+      window.clearTimeout(hoverIntentTimer.current);
+      hoverIntentTimer.current = null;
+    }
+  };
 
-  const activateService = (serviceId) => {
-    if (serviceId === activeService) return;
-    if (transitionTimer.current) window.clearTimeout(transitionTimer.current);
-    setTransition({ from: activeService, to: serviceId });
+  useEffect(() => () => clearHoverIntent(), []);
+
+  const scheduleHoveredService = (serviceId) => {
+    if (!window.matchMedia('(hover: hover)').matches || serviceId === activeService) return;
+    clearHoverIntent();
+    setPendingService(serviceId);
+    hoverIntentTimer.current = window.setTimeout(() => {
+      setActiveService(serviceId);
+      setPendingService(null);
+      hoverIntentTimer.current = null;
+    }, 100);
+  };
+
+  const selectService = (serviceId) => {
+    clearHoverIntent();
+    setPendingService(null);
     setActiveService(serviceId);
-    transitionTimer.current = window.setTimeout(() => setTransition(null), 480);
   };
 
   return (
     <section className="services-section section" id="services">
       <div className="container">
-        <div className="section-title-row"><div><p className="eyebrow">Our services</p><h2>Everything you need to <span>grow online.</span></h2><p>Choose a service to tell us what you need.</p></div><RequirementButton className="button button-outline" onStart={onStart}>Start a project <ArrowIcon /></RequirementButton></div>
-        <div className="service-showcase">
-          <div className="service-band" id="service-showcase">
-            {transition && <ServiceMarquee key={transition.from} serviceId={transition.from} exiting />}
-            <ServiceMarquee key={current.id} serviceId={current.id} entering={Boolean(transition)} />
-            <ServiceIllustration key={current.id} type={current.type} />
-            <div className="service-band-copy" key={'copy-' + current.id}><span className="service-number">{current.number} / 06</span><h3>{current.title}</h3><p>{current.summary}</p><RequirementButton className="text-link" onStart={onStart} serviceId={current.id}>Start project <ArrowIcon /></RequirementButton><a href={servicePaths[current.id]}>Service details <ArrowIcon /></a></div>
-            <ul className="service-points" key={'points-' + current.id}>{current.items.map((item) => <li key={item}><span>↗</span>{item}</li>)}</ul>
-          </div>
-          <div className="service-list" role="group" aria-label="Choose a service">
-            {services.map((service) => <button type="button" className={'service-row' + (activeService === service.id ? ' active' : '')} key={service.id} aria-pressed={activeService === service.id} onMouseEnter={() => activateService(service.id)} onFocus={() => activateService(service.id)} onClick={() => activateService(service.id)}><span className="row-number" aria-hidden="true">({service.number})</span><span className="row-title">{service.title}</span><span className="row-arrow"><ArrowIcon /></span></button>)}
-          </div>
+        <div className="section-title-row"><div><p className="eyebrow">Our services</p><h2>Everything you need to <span>grow online.</span></h2><p>Choose a service to explore the work included.</p></div><RequirementButton className="button button-outline" onStart={onStart}>Start a project <ArrowIcon /></RequirementButton></div>
+        <div className="service-accordion" role="list" aria-label="Our services">
+          {services.map((service) => {
+            const expanded = activeService === service.id;
+            const panelId = 'service-details-' + service.id;
+            return <article
+              className={'service-accordion-item' + (expanded ? ' is-active' : '') + (pendingService === service.id ? ' is-pending' : '')}
+              key={service.id}
+              role="listitem"
+              onMouseEnter={() => scheduleHoveredService(service.id)}
+              onMouseLeave={clearHoverIntent}
+            >
+              <button
+                className="service-accordion-trigger"
+                type="button"
+                aria-expanded={expanded}
+                aria-controls={panelId}
+                onFocus={() => selectService(service.id)}
+                onClick={() => selectService(service.id)}
+              >
+                <span className="service-accordion-number">({service.number})</span>
+                <span className="service-accordion-title">{service.title}</span>
+                <span className="service-accordion-arrow" aria-hidden="true"><ArrowIcon /></span>
+              </button>
+              <div className={'service-accordion-details' + (expanded ? ' is-open' : '')} id={panelId} aria-hidden={!expanded} inert={!expanded}>
+                <div className="service-accordion-details-inner">
+                  <div className="service-accordion-content">
+                    <p className="service-accordion-summary">{service.summary}</p>
+                    <div className="service-accordion-deliverables" aria-label="Included services">
+                      {service.items.map((item) => <span className="service-deliverable" key={item}>{item}</span>)}
+                    </div>
+                    <ServiceClientMarquee service={service} />
+                    <RequirementButton className="service-accordion-cta" onStart={onStart} serviceId={service.id}>Start project <ArrowIcon /></RequirementButton>
+                  </div>
+                </div>
+              </div>
+            </article>;
+          })}
         </div>
       </div>
     </section>
