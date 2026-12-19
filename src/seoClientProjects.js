@@ -1,5 +1,17 @@
 export const seoClientProjects = [
   {
+    id: 'kosa-roadways',
+    name: 'Kosa Roadways',
+    website: 'https://kosaroadways.co.in/',
+    industries: ['Transportation & Logistics'],
+    serviceTypes: ['Website Development', 'SEO', 'AEO', 'GEO'],
+    serviceIds: ['development', 'seo', 'geo'],
+    tone: 'case-software',
+    description: 'Website development and search optimization for Kosa Roadways across SEO, answer engine optimization (AEO), and generative engine optimization (GEO).',
+    scope: ['Website Development', 'Search Engine Optimization', 'Answer Engine Optimization', 'Generative Engine Optimization'],
+  },
+
+  {
     id: 'eastern-queens-boxing-club',
     name: 'Eastern Queens Boxing Club',
     website: 'https://www.eqbcny.com/',
@@ -29,8 +41,8 @@ export const seoClientProjects = [
   },
 ].map(({ capture, ...project }) => ({
   ...project,
-  serviceTypes: ['SEO'],
-  serviceIds: ['seo'],
-  scope: ['Search Engine Optimization'],
-  gallery: [capture],
+  serviceTypes: project.serviceTypes || ['SEO'],
+  serviceIds: project.serviceIds || ['seo'],
+  scope: project.scope || ['Search Engine Optimization'],
+  gallery: capture ? [capture] : [],
 }));

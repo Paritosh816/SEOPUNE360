@@ -7,6 +7,17 @@ const brand = '/images/business-branding/';
 // Screenshots are captures of public pages. Campaign diagrams are explanatory,
 // not screenshots of ad accounts or evidence of measured performance.
 export const projectDetails = {
+  'kosa-roadways': {
+    website: 'https://kosaroadways.co.in/',
+    headline: 'Website development with SEO, AEO and GEO.',
+    overview: 'A website development and search optimization project for Kosa Roadways, covering traditional search, answer engine optimization and generative engine optimization.',
+    focus: [
+      ['Website development', 'A business website built around Kosa Roadways and its services.'],
+      ['SEO', 'Search engine optimization as part of the project scope.'],
+      ['AEO and GEO', 'Answer and generative engine optimization included in the discoverability scope.'],
+    ],
+  },
+
   ...Object.fromEntries(showcaseDealerships.map(({ id, name, website, cover, headline, description, challenge, execution }) => [
     id, {
       website,
