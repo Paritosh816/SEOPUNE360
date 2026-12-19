@@ -10,7 +10,8 @@ const FeaturedDealerships = lazy(() => import('./FeaturedDealerships.jsx'));
 const ServiceRequirementFlow = lazy(() => import('./ServiceRequirementFlow.jsx'));
 const CONTACT_EMAIL = 'seopune360@gmail.com';
 const WHATSAPP_URL = 'https://api.whatsapp.com/send?phone=918483837969';
-import { homeQuestions, siteUrl } from './home-readiness.js';
+import { homeQuestions, siteUrl, linkedInUrl as LINKEDIN_URL } from './home-readiness.js';
+function LinkedInIcon() { return <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" fill="currentColor"><path d="M20.45 2H3.55A1.55 1.55 0 0 0 2 3.55v16.9C2 21.3 2.7 22 3.55 22h16.9c.85 0 1.55-.7 1.55-1.55V3.55C22 2.7 21.3 2 20.45 2ZM8.08 18.75H5.1V9.2h2.98v9.55ZM6.59 7.89a1.73 1.73 0 1 1 0-3.46 1.73 1.73 0 0 1 0 3.46Zm12.16 10.86h-2.98V14.1c0-1.11-.02-2.55-1.56-2.55-1.56 0-1.8 1.22-1.8 2.47v4.73H9.43V9.2h2.86v1.3h.04a3.14 3.14 0 0 1 2.83-1.55c3.03 0 3.59 2 3.59 4.59v5.21Z" /></svg>; }
 
 const websiteProjects = [
   {
@@ -1226,7 +1227,7 @@ function App({ pathname = '/' }) {
 
   return <div className="page-shell">
     <Header onStart={startPageRequirements} />
-    <main>{path === '/' ? <><Hero /><AuditSection /><InternationalClients /><Services activeService={activeService} setActiveService={setActiveService} onStart={startRequirements} /><CaseStudies activeCase={activeCase} setActiveCase={setActiveCase} /><Process /><WhyUs /><HomeQuestions /></> : <PageContent path={path} onStart={startRequirements} />}</main>
+    <main>{path === '/' ? <><Hero /><AuditSection /><InternationalClients /><Services activeService={activeService} setActiveService={setActiveService} onStart={startRequirements} /><CaseStudies activeCase={activeCase} setActiveCase={setActiveCase} /><Process /><HomeQuestions /></> : <PageContent path={path} onStart={startRequirements} />}</main>
     <Footer onCookieSettings={() => setCookieOpen(true)} onLegal={setLegalTitle} onStart={startPageRequirements} showProjectBanner={showProjectBanner} />
     {cookieNoticeOpen && <CookieNotice onAccept={() => { applyCookiePreferences({ analytics: true, marketing: true, functional: true }); setCookieNoticeOpen(false); }} onReject={() => { applyCookiePreferences({ analytics: false, marketing: false, functional: false }); setCookieNoticeOpen(false); }} onSettings={() => setCookieOpen(true)} />}
     {cookieOpen && <CookieDialog onClose={() => setCookieOpen(false)} onSaved={() => setCookieNoticeOpen(false)} />}
