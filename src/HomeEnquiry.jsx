@@ -23,7 +23,7 @@ export function validateEnquiry(fields) {
   return errors;
 }
 
-export function HomeEnquiry({ onSubmit }) {
+export function HomeEnquiry() {
   const [open, setOpen] = useState(false);
   const [fields, setFields] = useState(emptyFields);
   const [touched, setTouched] = useState({});
@@ -89,15 +89,19 @@ export function HomeEnquiry({ onSubmit }) {
       dialog.current?.querySelector('[name="' + firstInvalid.key + '"]')?.focus();
       return;
     }
-    if (!onSubmit) {
-      setError('Enquiry delivery is not configured yet. Please email seopune360@gmail.com.');
-      return;
-    }
     sendingRef.current = true;
     setSending(true);
     const clean = Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, value.trim()]));
     try {
-      await onSubmit(clean);
+      const response = await fetch('https://formsubmit.co/ajax/seopune360@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...clean, _subject: 'New SEOPune360 website enquiry' }),
+      });
+      const result = await response.json();
+      if (!response.ok || (result.success !== true && result.success !== 'true')) {
+        throw new Error('Enquiry delivery failed.');
+      }
       window.location.assign('/thank-you/');
     } catch {
       setError('Your enquiry could not be sent. Please try again or email seopune360@gmail.com.');
