@@ -5,6 +5,7 @@ import { projectDetails } from './projectDetails';
 import ServiceDeliverables, { serviceIntro } from './ServiceDeliverables';
 import Brand from './Brand.jsx';
 import { ThankYouPage } from './ThankYouPage.jsx';
+import { HomeEnquiry } from './HomeEnquiry.jsx';
 import './home-enquiry.css';
 import { showcasePath } from './automotiveShowcase.js';
 const AutomotiveShowcase = lazy(() => import('./AutomotiveShowcase.jsx'));
@@ -1230,6 +1231,7 @@ function App({ pathname = '/' }) {
 
   return <div className="page-shell">
     <Header onStart={startPageRequirements} />
+    {path === '/' && <HomeEnquiry />}
     <main>{path === '/' ? <><Hero /><AuditSection /><InternationalClients /><Services activeService={activeService} setActiveService={setActiveService} onStart={startRequirements} /><CaseStudies activeCase={activeCase} setActiveCase={setActiveCase} /><Process /><HomeQuestions /></> : <PageContent path={path} onStart={startRequirements} />}</main>
     <Footer onCookieSettings={() => setCookieOpen(true)} onLegal={setLegalTitle} onStart={startPageRequirements} showProjectBanner={showProjectBanner} />
     {cookieNoticeOpen && <CookieNotice onAccept={() => { applyCookiePreferences({ analytics: true, marketing: true, functional: true }); setCookieNoticeOpen(false); }} onReject={() => { applyCookiePreferences({ analytics: false, marketing: false, functional: false }); setCookieNoticeOpen(false); }} onSettings={() => setCookieOpen(true)} />}
