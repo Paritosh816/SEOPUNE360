@@ -78,36 +78,18 @@ export function HomeEnquiry() {
     setOpen(true);
   }
 
-  async function submit(event) {
-    event.preventDefault();
-    if (sending) return;
+  function submit(event) {
+    if (sending) { event.preventDefault(); return; }
     setAttempted(true);
-    setError('');
     const currentErrors = validateEnquiry(fields);
     const firstInvalid = fieldDefinitions.find(({ key }) => currentErrors[key]);
     if (firstInvalid) {
+      event.preventDefault();
       dialog.current?.querySelector('[name="' + firstInvalid.key + '"]')?.focus();
       return;
     }
     sendingRef.current = true;
     setSending(true);
-    const clean = Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, value.trim()]));
-    try {
-      const response = await fetch('https://formsubmit.co/ajax/seopune360@gmail.com', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...clean, _subject: 'New SEOPune360 website enquiry' }),
-      });
-      const result = await response.json();
-      if (!response.ok || (result.success !== true && result.success !== 'true')) {
-        throw new Error('Enquiry delivery failed.');
-      }
-      window.location.assign('/thank-you/');
-    } catch {
-      setError('Your enquiry could not be sent. Please try again or email seopune360@gmail.com.');
-      sendingRef.current = false;
-      setSending(false);
-    }
   }
 
   return <>
@@ -120,7 +102,9 @@ export function HomeEnquiry() {
         <p className="home-enquiry-kicker">SEOPUNE360 / LET’S TALK</p>
         <h2 id="home-enquiry-title">Request a <span>callback.</span></h2>
         <p id="home-enquiry-description">Share your details and our team will get in touch about your digital growth goals.</p>
-        <form noValidate onSubmit={submit}>
+        <form noValidate onSubmit={submit} action="https://formsubmit.co/seopune360@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="New SEOPune360 website enquiry" />
+          <input type="hidden" name="_next" value="https://seopune360.com/thank-you/" />
           <div className="home-enquiry-grid">
             {fieldDefinitions.map(({ key, label, ...input }) => {
               const message = (attempted || touched[key]) && errors[key];
