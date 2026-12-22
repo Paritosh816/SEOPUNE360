@@ -35,21 +35,6 @@ export function HomeEnquiry() {
   const errors = validateEnquiry(fields);
 
   useEffect(() => {
-    let timer;
-    try {
-      if (!window.sessionStorage.getItem('seopune360-home-enquiry-seen')) {
-        timer = window.setTimeout(() => {
-          setOpen(true);
-          window.sessionStorage.setItem('seopune360-home-enquiry-seen', '1');
-        }, 1200);
-      }
-    } catch {
-      timer = window.setTimeout(() => setOpen(true), 1200);
-    }
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
     if (!open) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -72,7 +57,6 @@ export function HomeEnquiry() {
   }, [open]);
 
   function reopen() {
-    try { window.sessionStorage.setItem('seopune360-home-enquiry-seen', '1'); } catch { /* Optional session preference. */ }
     setOpen(true);
   }
 
