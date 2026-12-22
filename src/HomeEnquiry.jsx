@@ -136,7 +136,7 @@ export function HomeEnquiry() {
           </div>
           <button type="submit" className="home-enquiry-submit" disabled={sending}>{sending ? 'Sending…' : 'Request callback'} <span aria-hidden="true">↗</span></button>
           {error && <p className="home-enquiry-error" role="alert">{error}</p>}
-          <p className="home-enquiry-note">All four fields are required. We’ll use your details to respond to this enquiry.</p>
+          <p className="home-enquiry-note">All four fields are required. FormSubmit delivers your details to SEOPune360 for follow-up.</p>
         </form>
       </section>
     </div>}
