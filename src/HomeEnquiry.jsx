@@ -83,9 +83,10 @@ export function HomeEnquiry() {
         <button type="button" className="home-enquiry-close" aria-label="Close enquiry form" onClick={() => setOpen(false)} disabled={sending}>×</button>
         <p className="home-enquiry-kicker">SEOPUNE360 / LET’S TALK</p>
         <h2 id="home-enquiry-title">Request a <span>callback.</span></h2>
-        <form noValidate onSubmit={submit} action="https://formsubmit.co/seopune360@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="New SEOPune360 website enquiry" />
-          <input type="hidden" name="_next" value="https://seopune360.com/thank-you/" />
+        <form noValidate onSubmit={submit} action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="768d29db-08fd-4649-bd65-56940af6d5f4" />
+          <input type="hidden" name="subject" value="New SEOPune360 website enquiry" />
+          <input type="hidden" name="redirect" value="https://seopune360.com/thank-you/" />
           <div className="home-enquiry-grid">
             {fieldDefinitions.map(({ key, label, ...input }) => {
               const message = (attempted || touched[key]) && errors[key];
