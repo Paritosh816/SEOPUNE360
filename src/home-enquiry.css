@@ -19,7 +19,7 @@
   color: var(--text, #edf7f3);
   padding: clamp(22px, 4vw, 36px);
 }
-.home-enquiry-dialog { width: min(100%, 1000px); max-height: calc(100dvh - 36px); overflow-y: auto; }
+.home-enquiry-dialog { width: min(100%, 530px); max-height: calc(100dvh - 36px); overflow-y: auto; }
 .home-enquiry-close {
   position: absolute;
   top: 14px;
@@ -38,7 +38,7 @@
 .home-enquiry-dialog h2, .home-thank-you h1 { margin: 0 0 9px; color: var(--text); font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.12; }
 .home-enquiry-dialog h2 span, .home-thank-you h1 span { color: var(--aqua); }
 .home-enquiry-dialog > p:not(.home-enquiry-kicker) { margin: 0 0 20px; color: var(--muted); font-size: .94rem; }
-.home-enquiry-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.home-enquiry-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .home-enquiry-field label { display: block; margin-bottom: 5px; color: var(--text); font-size: .85rem; font-weight: 600; }
 .home-enquiry-field label span { color: var(--aqua); }
 .home-enquiry-field input {
@@ -68,7 +68,7 @@
 .home-enquiry-trigger {
   position: fixed;
   bottom: 20px;
-  left: 20px;
+  right: 20px;
   z-index: 35;
   padding: 10px 15px;
   border-radius: 999px;
@@ -81,10 +81,7 @@
 .home-thank-you-card .home-enquiry-kicker { margin: 14px 0 10px; }
 .home-thank-you-check { display: inline-grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--aqua); border-radius: 50%; color: var(--aqua); font-size: 1.6rem; }
 .home-thank-you-card a { color: var(--aqua); text-decoration: underline; }
-@media (max-width: 800px) {
-  .home-enquiry-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 480px) {
   .home-enquiry-grid { grid-template-columns: 1fr; gap: 10px; }
-  .home-enquiry-trigger { left: 12px; bottom: 12px; }
+  .home-enquiry-trigger { right: 12px; bottom: 12px; }
 }
