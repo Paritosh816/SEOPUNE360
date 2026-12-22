@@ -29,7 +29,6 @@ export function HomeEnquiry() {
   const [touched, setTouched] = useState({});
   const [attempted, setAttempted] = useState(false);
   const [sending, setSending] = useState(false);
-  const [error, setError] = useState('');
   const dialog = useRef(null);
   const trigger = useRef(null);
   const sendingRef = useRef(false);
@@ -74,7 +73,6 @@ export function HomeEnquiry() {
 
   function reopen() {
     try { window.sessionStorage.setItem('seopune360-home-enquiry-seen', '1'); } catch { /* Optional session preference. */ }
-    setError('');
     setOpen(true);
   }
 
@@ -97,11 +95,10 @@ export function HomeEnquiry() {
     {open && <div className="home-enquiry-overlay" onMouseDown={(event) => {
       if (event.target === event.currentTarget && !sending) setOpen(false);
     }}>
-      <section ref={dialog} className="home-enquiry-dialog" role="dialog" aria-modal="true" aria-labelledby="home-enquiry-title" aria-describedby="home-enquiry-description">
+      <section ref={dialog} className="home-enquiry-dialog" role="dialog" aria-modal="true" aria-labelledby="home-enquiry-title">
         <button type="button" className="home-enquiry-close" aria-label="Close enquiry form" onClick={() => setOpen(false)} disabled={sending}>×</button>
         <p className="home-enquiry-kicker">SEOPUNE360 / LET’S TALK</p>
         <h2 id="home-enquiry-title">Request a <span>callback.</span></h2>
-        <p id="home-enquiry-description">Share your details and our team will get in touch about your digital growth goals.</p>
         <form noValidate onSubmit={submit} action="https://formsubmit.co/seopune360@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="New SEOPune360 website enquiry" />
           <input type="hidden" name="_next" value="https://seopune360.com/thank-you/" />
@@ -119,8 +116,6 @@ export function HomeEnquiry() {
             })}
           </div>
           <button type="submit" className="home-enquiry-submit" disabled={sending}>{sending ? 'Sending…' : 'Request callback'} <span aria-hidden="true">↗</span></button>
-          {error && <p className="home-enquiry-error" role="alert">{error}</p>}
-          <p className="home-enquiry-note">All four fields are required. FormSubmit delivers your details to SEOPune360 for follow-up.</p>
         </form>
       </section>
     </div>}
