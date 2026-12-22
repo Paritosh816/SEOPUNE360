@@ -11,6 +11,7 @@ import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 
 const routes = [
+  ['/thank-you/', 'Thank You', 'Your SEOPune360 enquiry has been received.'],
   ['/services/', 'Digital Growth Services', 'Explore SEO, AI search, lead generation, business branding, and website development from SEOPune360.'],
   ['/services/seo/', 'SEO Services', 'Build lasting search visibility and connect organic SEO with a wider growth marketing plan.'],
   ['/services/geo/', 'AI Search & GEO', 'Make your expertise easier to discover across search engines and AI answer experiences.'],
