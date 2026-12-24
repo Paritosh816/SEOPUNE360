@@ -143,6 +143,10 @@ async function prepareAuditPage(outputDirectory, bundle) {
     .replace(/<meta name="seo360-audit-api-url" content=""\s*\/>/, () =>
       `<meta name="seo360-audit-api-url" content="${auditApiUrl.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}" />`);
   await writeFile(auditPath, page, 'utf8');
+  const downloadPath = join(directory, 'download', 'index.html');
+  const downloadHtml = await readFile(downloadPath, 'utf8');
+  await writeFile(downloadPath, downloadHtml.replace(/<meta name="seo360-audit-api-url" content=""\s*\/>/, () =>
+    `<meta name="seo360-audit-api-url" content="${auditApiUrl.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}" />`), 'utf8');
 }
 
 function staticRoutePages() {
@@ -215,6 +219,8 @@ export default defineConfig({
     },
   },
 });
+
+
 
 
 
