@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="seo360-audit-api-url" content="" />
+  <title>Download your audit report | SEOPune360</title>
+  <style>
+    :root{color-scheme:dark;--navy:#07131d;--panel:#0b202a;--teal:#33e1d0;--text:#eef7f6;--muted:#b4c7cc}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--navy);color:var(--text);font:16px/1.6 Arial,sans-serif}
+    main{width:min(100%,620px);padding:32px;border:1px solid #31505a;border-radius:16px;background:var(--panel);box-shadow:0 24px 72px #0005}
+    .brand{color:var(--teal);font-size:13px;font-weight:700;letter-spacing:1.5px}h1{font-size:clamp(25px,5vw,36px);line-height:1.2;margin:14px 0}p{color:var(--muted)}#status{margin:22px 0 0;padding:14px;border-left:3px solid var(--teal);background:#102b35;border-radius:4px}
+  </style>
+</head>
+<body>
+  <main><div class="brand">SEOPUNE360</div><h1>Your website audit report</h1><p>Your secure PDF download is being prepared. The download link is valid for seven days.</p><p id="status" role="status" aria-live="polite">Checking the secure link…</p></main>
+  <script>
+    (async()=>{
+      const status=document.getElementById('status');
+      const params=new URLSearchParams(location.search);
+      const path=params.get('path')||'';
+      const token=params.get('token')||'';
+      const api=document.querySelector('meta[name="seo360-audit-api-url"]')?.content.trim();
+      if(!api||!/^audit-reports\/[a-f0-9]{48}\.pdf$/.test(path)||!token){status.textContent='This report link is invalid or has expired.';return;}
+      try{
+        const endpoint=new URL('./audit-report-download',new URL(api,location.href));
+        endpoint.searchParams.set('path',path);endpoint.searchParams.set('token',token);
+        const response=await fetch(endpoint,{headers:{Accept:'application/pdf'},cache:'no-store'});
+        if(!response.ok)throw new Error('This report link is invalid or has expired.');
+        const blob=await response.blob();
+        const url=URL.createObjectURL(blob);const anchor=document.createElement('a');
+        anchor.href=url;anchor.download='website-audit-report.pdf';document.body.append(anchor);anchor.click();anchor.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),30000);status.textContent='Your PDF download has started.';
+      }catch(error){status.textContent=error.message||'The PDF could not be downloaded. Please try again from the email link.';}
+    })();
+  </script>
+</body>
+</html>
+

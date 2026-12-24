@@ -1657,7 +1657,7 @@
         if (run !== combinedScan) return;
         downloadAudit(data);
         feedback.textContent = lead
-          ? (data.emailed ? 'Combined PDF downloaded and accepted for email delivery.' : 'Combined PDF downloaded. Email delivery could not be confirmed.')
+          ? (data.emailed ? 'Combined PDF downloaded. The report email includes its attachment and a secure seven-day download link.' : 'Combined PDF downloaded. Email delivery could not be confirmed.')
           : 'Combined PDF downloaded.';
       } catch (error) {
         if (run === combinedScan) feedback.textContent = error.message || 'The audit PDF could not be downloaded.';
@@ -1679,21 +1679,11 @@
         submit.disabled = cancel.disabled = true;
         status.textContent = 'Preparing your PDF and sending it by email…';
         try {
-          const email = form.elements.email.value.trim();
-          const {reportToken, ...report} = result;
-          const response = await fetch(new URL('./audit-report', new URL(AUDIT_API_URL, location.href)), {
-            method:'POST', headers:{'Content-Type':'application/json',Accept:'application/json'},
-            body:JSON.stringify({email,report,token:reportToken}),
-            signal:AbortSignal.timeout(26000)
-          });
-          const data = await response.json();
-          if (!response.ok || !data.pdf || !data.filename) throw new Error(data.error || 'The audit PDF could not be downloaded.');
           if (window.activeAuditResult !== result) throw new Error('The displayed scan changed. Open the report again to continue.');
           unlockRoadmap(result);
-          downloadAudit(data);
-          feedback.textContent = data.emailed
-            ? 'PDF downloaded and accepted for delivery to ' + email + '.'
-            : 'PDF downloaded. Email delivery could not be confirmed.';
+          await downloadCombinedPdf({email:form.elements.email.value.trim()});
+          status.textContent = feedback.textContent;
+          if (!feedback.textContent.includes('secure seven-day download link')) throw new Error('Email delivery could not be confirmed. The PDF is available below.');
           if (action === 'roadmap') document.getElementById('audit-roadmap').scrollIntoView({block:'start'});
         } catch (error) {
           status.textContent = 'Email delivery could not be confirmed. ' + (error.name === 'TimeoutError' ? 'The request timed out.' : error.message) + ' You can still save the report below.';
@@ -1727,3 +1717,5 @@
   <div class="lead-gate" id="lead-gate" role="dialog" aria-modal="true" aria-labelledby="lead-gate-title"><form class="lead-gate-card" id="lead-gate-form"><h2 id="lead-gate-title">Unlock Full PDF Report &amp; 30/60/90-Day Roadmap</h2><p>Enter your email to receive the audit PDF and unlock the detailed action plan.</p><label>Email address (required)<input name="email" type="email" autocomplete="email" required></label><p id="lead-gate-status" role="status"></p><div class="lead-gate-actions"><button class="seo-button" type="submit">Email and download PDF</button><button class="seo-button" id="audit-print-fallback" type="button" hidden>Print or save without email</button><button id="lead-gate-close" class="seo-button" type="button">Cancel</button></div></form></div>
 </body>
 </html>
+
+
