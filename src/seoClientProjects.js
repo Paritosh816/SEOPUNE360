@@ -3,6 +3,12 @@ export const seoClientProjects = [
     id: 'kosa-roadways',
     name: 'Kosa Roadways',
     website: 'https://kosaroadways.co.in/',
+    capture: {
+      src: '/images/client-projects/kosa-roadways-homepage.jpg',
+      title: 'Kosa Roadways homepage',
+      caption: 'The live homepage introduces Kosa Roadways’ industrial freight services and enquiry routes.',
+      url: 'https://kosaroadways.co.in/',
+    },
     industries: ['Transportation & Logistics'],
     serviceTypes: ['Website Development', 'SEO', 'AEO', 'GEO'],
     serviceIds: ['development', 'seo', 'geo'],
